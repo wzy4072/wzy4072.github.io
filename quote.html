@@ -393,6 +393,213 @@
       margin-top: 12px;
       line-height: 1.5;
     }
+
+    .source-switch {
+      text-align: center;
+      padding: 0 16px 20px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .src-btn {
+      padding: 8px 22px;
+      border-radius: 22px;
+      border: 1.5px solid #cbd5e0;
+      background: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
+    }
+
+    .src-btn.selected {
+      background: #004EA0;
+      border-color: #004EA0;
+      color: #fff;
+    }
+  </style>
+  <style>
+    /* ===== 头部导航 + header（来自 index.html） ===== */
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+      scroll-padding-top: 70px;
+    }
+
+    a {
+      color: #337ab7;
+      text-decoration: none;
+    }
+
+    a:hover,
+    a:focus {
+      color: #23527c;
+      text-decoration: underline;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      border: 0;
+      vertical-align: middle;
+    }
+
+    .container {
+      margin: 0 auto;
+      padding: 0 15px;
+    }
+
+    @media(min-width:768px) {
+      .container {
+        width: 750px
+      }
+    }
+
+    @media(min-width:992px) {
+      .container {
+        width: 970px
+      }
+    }
+
+    @media(min-width:1200px) {
+      .container {
+        width: 1170px
+      }
+    }
+
+    .navbar {
+      position: relative;
+      min-height: 50px;
+      border: 1px solid transparent;
+    }
+
+    .navbar-fixed-top {
+      position: fixed;
+      right: 0;
+      left: 0;
+      top: 0;
+      z-index: 1030;
+      border-width: 0 0 1px;
+    }
+
+    .navbar-custom {
+      background: #fff;
+      border-color: #e7e7e7;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, .08);
+    }
+
+    .navbar-header::before,
+    .navbar-header::after {
+      display: table;
+      content: " ";
+    }
+
+    .navbar-header::after {
+      clear: both;
+    }
+
+    .navbar-toggle {
+      position: relative;
+      float: right;
+      padding: 9px 10px;
+      margin: 8px 15px 8px 0;
+      background: transparent;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      display: none;
+    }
+
+    .navbar-collapse {
+      border-top: 1px solid transparent;
+      overflow-x: visible;
+      padding-right: 15px;
+      padding-left: 15px;
+    }
+
+    .navbar-collapse::before,
+    .navbar-collapse::after {
+      display: table;
+      content: " ";
+    }
+
+    .navbar-collapse::after {
+      clear: both;
+    }
+
+    .navbar-nav {
+      margin: 7.5px -15px;
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .navbar-nav>li {
+      position: relative;
+      display: block;
+    }
+
+    .navbar-nav>li>a {
+      position: relative;
+      display: block;
+      padding: 10px 15px;
+      color: #333;
+    }
+
+    .navbar-nav>li>a:hover,
+    .navbar-nav>li>a:focus {
+      background: #f5f5f5;
+      text-decoration: none;
+    }
+
+    .navbar-nav>.active>a {
+      color: #16D1CC;
+      font-weight: 600;
+    }
+
+    .navbar-right {
+      float: right !important;
+      margin-right: -15px;
+    }
+
+    @media(min-width:768px) {
+      .navbar-toggle {
+        display: none
+      }
+
+      .navbar-collapse {
+        width: auto;
+        border-top: 0;
+        box-shadow: none;
+        display: block !important;
+        padding: 0
+      }
+
+      .navbar-nav {
+        float: left;
+        margin: 0
+      }
+
+      .navbar-nav>li {
+        float: left
+      }
+
+      .navbar-nav>li>a {
+        padding-top: 15px;
+        padding-bottom: 15px
+      }
+
+      .navbar-right {
+        float: right !important
+      }
+    }
+
+
+
+
+    /* navbar 固定后，主体内容下移 */
+    .app-wrap {
+      padding-top: 50px;
+    }
   </style>
   <script>
     (function () {
@@ -432,112 +639,136 @@
 </script>
 
 <body>
-  <a href="index.html" class="back-home">← Back to COVIEN</a>
-
-  <div class="headtitle">Wooden Photo Booth Configurator</div>
-  <!-- <div class="subtitle">Choose your booth model, customize accessories, and get an estimated price instantly.</div> -->
-  <div class="app">
-    <div class="leftblock">
-      <div class="config">
-        <h2>Configure Main Photo Booth Accessories</h2>
-
-        <div class="group">
-          <div class="group-title">Booth Model <span class="badge" id="badge-booth"></span></div>
-          <div class="btn-grid" id="booth-btns"></div>
-        </div>
-
-        <div class="group">
-          <div class="group-title">Printer Stand <span class="badge" id="badge-stand"></span></div>
-          <div class="btn-grid" id="stand-btns"></div>
-        </div>
-
-        <div class="group">
-          <div class="group-title">Lighting System <span class="badge" id="badge-light"></span></div>
-          <div class="btn-grid" id="light-btns"></div>
-        </div>
-
-        <hr>
-        <h2>Configure Other Photo Booth Accessories</h2>
-
-        <div class="group">
-          <div class="group-title">Light Stand <span class="badge" id="badge-lightStand"></span></div>
-          <div class="btn-grid" id="lightStand-btns"></div>
-        </div>
-
-        <div class="group">
-          <div class="group-title">Printer <span class="badge" id="badge-printer"></span></div>
-          <div class="btn-grid" id="printer-btns"></div>
-        </div>
-
-        <div class="group">
-          <div class="group-title">Camera &amp; Power <span class="badge" id="badge-cam"></span></div>
-          <div class="btn-grid" id="cam-btns"></div>
-        </div>
-
-        <div class="group">
-          <div class="group-title">Custom Configuration Modules <span class="badge" id="badge-audio"></span></div>
-          <div class="btn-grid" id="audio-btns"></div>
-        </div>
+  <nav class="navbar navbar-fixed-top navbar-custom">
+    <div class="container">
+      <div class="navbar-header" style="float:left">
+        <a class="logo" href="index.html">
+          <img src="assets/images/logo.png" alt="COVIEN Logo" width="120" height="30"
+            style="height:30px;width:auto;margin:8px 0;" fetchpriority="high" decoding="async">
+        </a>
       </div>
+      <ul class="nav navbar-nav navbar-right">
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#speakers">Products</a></li>
+        <li><a href="index.html#schedule">Factory</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+        <li><a href="index.html#partner">Users</a></li>
+        <li><a href="index.html#location">Contact</a></li>
+      </ul>
     </div>
+  </nav>
 
-    <div class="rightblock">
-      <div class="summary">
-        <div class="preview-selected" id="preview-selected">Selected accessory images will appear here</div>
+
+
+
+  <div class="app-wrap">
+    <div class="source-switch">
+      <button class="src-btn selected" data-src="wood">Wooden Booth</button>
+      <button class="src-btn" data-src="metal">Metal Booth</button>
+    </div>
+    <div class="app">
+      <div class="leftblock">
+        <div class="config">
+          <h2>Configure Main Photo Booth Accessories</h2>
+
+          <div class="group">
+            <div class="group-title">Booth Model <span class="badge" id="badge-booth"></span></div>
+            <div class="btn-grid" id="booth-btns"></div>
+          </div>
+
+          <div class="group">
+            <div class="group-title">Printer Stand <span class="badge" id="badge-stand"></span></div>
+            <div class="btn-grid" id="stand-btns"></div>
+          </div>
+
+          <div class="group">
+            <div class="group-title">Lighting System <span class="badge" id="badge-light"></span></div>
+            <div class="btn-grid" id="light-btns"></div>
+          </div>
+
+          <hr>
+          <h2>Configure Other Photo Booth Accessories</h2>
+
+          <div class="group">
+            <div class="group-title">Light Stand <span class="badge" id="badge-lightStand"></span></div>
+            <div class="btn-grid" id="lightStand-btns"></div>
+          </div>
+
+          <div class="group">
+            <div class="group-title">Printer <span class="badge" id="badge-printer"></span></div>
+            <div class="btn-grid" id="printer-btns"></div>
+          </div>
+
+          <div class="group">
+            <div class="group-title">Camera &amp; Power <span class="badge" id="badge-cam"></span></div>
+            <div class="btn-grid" id="cam-btns"></div>
+          </div>
+
+          <div class="group">
+            <div class="group-title">Custom Configuration Modules <span class="badge" id="badge-audio"></span></div>
+            <div class="btn-grid" id="audio-btns"></div>
+          </div>
+        </div>
       </div>
 
-      <div class="summary">
-        <h2>🧾 Price Preview</h2>
-
-        <ul class="selected-list" id="selected-list">
-          <li class="empty">No items selected yet</li>
-        </ul>
-
-        <div class="shipping-section">
-          <label>🌍 Destination Country / Region</label>
-          <select class="shipselect1" id="country-select" style="width:100%;">
-            <option value="">Please select a country</option>
-          </select>
-
-          <select class="shipselect3" id="method-select">
-            <option value="">Please select a country first</option>
-          </select>
-
-          <div class="shipping-info" id="shipping-info"></div>
+      <div class="rightblock">
+        <div class="summary">
+          <div class="preview-selected" id="preview-selected">Selected accessory images will appear here</div>
         </div>
 
-        <!-- <div class="shipping-section">
-          <label>🌍 Destination Country / Region</label>
-          <select class="shipselect1" id="country-select">
-            <option value="">Please select a country</option>
-          </select>
-          <select class="shipselect2" id="region-select">
-            <option value="">Please select a country first</option>
-          </select>
+        <div class="summary">
+          <h2>🧾 Price Preview</h2>
 
-          <select class="shipselect3" id="method-select">
-            <option value="">Please select an area first</option>
-          </select>
+          <ul class="selected-list" id="selected-list">
+            <li class="empty">No items selected yet</li>
+          </ul>
 
-          <div class="shipping-info" id="shipping-info"></div>
-        </div> -->
+          <div class="shipping-section">
 
-        <div class="calc-row"><span>Merchandise Subtotal</span><span id="subtotal">$0</span></div>
-        <div class="calc-row discount" id="discount-row" style="display:none;"><span>Order Discount</span><span
-            id="discount">-$0</span></div>
-        <div class="calc-row"><span>Shipping Cost</span><span id="shipping-cost">$0</span></div>
-        <div class="calc-row total"><span>Grand Total</span><span id="grand-total">$0</span></div>
-        <div class="price-disclaimer">
-          ⚠️ Shipping costs and discounts shown here are for reference only. Please contact our official store for the
-          final quotation.
-        </div>
-        <button id="copy-quote-btn" style=" width:100%; margin-top:12px; padding:12px; border-radius:10px; background:linear-gradient(135deg,#0060c0,#004EA0); color:#fff; font-size:14px; font-weight:700; cursor:pointer;
+
+            <hr />
+            <label style="display:flex;align-items:center;gap:8px;margin-top:10px;cursor:pointer;">
+              <input type="checkbox" id="custom-shipping-toggle"> Custom shipping price
+            </label>
+            <div id="custom-shipping-box" style="display:none;">
+              <input type="number" id="custom-unit-price" placeholder="Unit price (RMB/kg)" min="0" step="0.1"
+                style="width:100%;padding:9px 12px;border-radius:8px;border:1px solid #cbd5e0;font-size:13px;margin-bottom:8px;">
+              <input type="number" id="custom-surcharge" placeholder="Surcharge (RMB)" min="0" step="1"
+                style="width:100%;padding:9px 12px;border-radius:8px;border:1px solid #cbd5e0;font-size:13px;">
+            </div>
+
+            <hr />
+            <label>🌍 Destination Country / Region</label>
+            <select class="shipselect1" id="country-select" style="width:100%;">
+              <option value="">Please select a country</option>
+            </select>
+
+            <select class="shipselect3" id="method-select">
+              <option value="">Please select a country first</option>
+            </select>
+
+            <div class="shipping-info" id="shipping-info"></div>
+          </div>
+
+
+          <div class="calc-row"><span>Merchandise Subtotal</span><span id="subtotal">$0</span></div>
+          <div class="calc-row discount" id="discount-row" style="display:none;"><span>Order Discount</span><span
+              id="discount">-$0</span></div>
+          <div class="calc-row"><span>Shipping Cost</span><span id="shipping-cost">$0</span></div>
+          <div class="calc-row total"><span>Grand Total</span><span id="grand-total">$0</span></div>
+          <div class="price-disclaimer">
+            ⚠️ Shipping costs and discounts shown here are for reference only. Please contact our official store for the
+            final quotation.
+          </div>
+          <button id="copy-quote-btn" style=" width:100%; margin-top:12px; padding:12px; border-radius:10px; background:linear-gradient(135deg,#0060c0,#004EA0); color:#fff; font-size:14px; font-weight:700; cursor:pointer;
   box-shadow:0 6px 16px rgba(0,78,160,.24);">📋 Copy Quote</button>
 
-        <div class="note">
-          💡 Shipping is DDP door-to-door (duties, customs clearance and delivery included), based on standard packaging
-          (2 flight cases, gross weight 58.5 kg).<br>
-          ⚡ Production lead time is 3-5 business days; final shipping cost is subject to the official quotation.
+          <div class="note">
+            💡 Shipping is DDP door-to-door (duties, customs clearance and delivery included), based on standard
+            packaging
+            (2 flight cases, gross weight 58.5 kg).<br>
+            ⚡ Production lead time is 3-5 business days; final shipping cost is subject to the official quotation.
+          </div>
         </div>
       </div>
     </div>
@@ -561,15 +792,72 @@
     // let selectedPackageId = null;   // 套餐包互斥，且与主体型号互斥
     const itemMap = new Map();       // id -> { name, price, type }
     const singleSelectTypes = ['baseBoothModels', 'printerStands', 'lighting', 'lightStand', 'camerasAndPower']; // 'printers',
+    const GROUP_LABELS = {
+      baseBoothModels: 'Booth Model',
+      printerStands: 'Printer Stand',
+      lighting: 'Lighting System',
+      lightStand: 'Light Stand',
+      printers: 'Printer',
+      camerasAndPower: 'Camera & Power',
+      audio: 'Custom Configuration Modules',
+    };
 
-    // 构建扁平化映射
-    PRODUCT_DATA.baseBoothModels.forEach(m => itemMap.set(m.id, { showImg: m.showImg, id: m.id, name: m.nameCn, price: m.priceUsd, type: 'booth', weight: Number(m.weight) || 0 }));
-    Object.values(PRODUCT_DATA.accessoriesAndModules).flat().forEach(a => itemMap.set(a.id, {
-      showImg: a.showImg, id: a.id, name: a.nameCn, price: a.priceUsd,
-      weight: Number(a.weight) || 0,
-      type: 'accessory'
-    }));
-    // PRODUCT_DATA.recommendedTurnkeyPackages.forEach(p => itemMap.set(p.packageId, { name: p.packageNameCn, price: p.packagePriceUsd, type: 'package' }));
+
+    let currentData = PRODUCT_DATA;        // 当前数据源
+    let currentSource = 'wood';            // 'wood' | 'metal'
+    let customShippingEnabled = false;     // 自定义运费开关
+    let globalDiscountUsd = 0;
+    function buildItemMap() {
+      itemMap.clear();
+      currentData.baseBoothModels.forEach(m => itemMap.set(m.id, {
+        showImg: m.showImg, id: m.id, name: m.nameCn, price: m.priceUsd,
+        weight: Number(m.weight) || 0, type: 'booth',
+        groupLabel: GROUP_LABELS.baseBoothModels
+      }));
+      Object.entries(currentData.accessoriesAndModules).forEach(([key, arr]) => {
+        arr.forEach(a => itemMap.set(a.id, {
+          showImg: a.showImg, id: a.id, name: a.nameCn, price: a.priceUsd,
+          weight: Number(a.weight) || 0, type: 'accessory',
+          groupLabel: GROUP_LABELS[key] || key
+        }));
+      });
+    }
+
+    function renderAllButtons() {
+      renderButtons('booth-btns', currentData.baseBoothModels, 'baseBoothModels');
+      renderButtons('printer-btns', currentData.accessoriesAndModules.printers, 'printers');
+      renderButtons('stand-btns', currentData.accessoriesAndModules.printerStands, 'printerStands');
+      renderButtons('light-btns', currentData.accessoriesAndModules.lighting, 'lighting');
+      renderButtons('lightStand-btns', currentData.accessoriesAndModules.lightStand, 'lightStand');
+      renderButtons('audio-btns', currentData.accessoriesAndModules.audio, 'audio');
+      renderButtons('cam-btns', currentData.accessoriesAndModules.camerasAndPower, 'camerasAndPower');
+    }
+    function switchDataSource(src) {
+      currentSource = src;
+      currentData = (src === 'metal') ? PRODUCT_DATA_METAL : PRODUCT_DATA;
+
+      // 清空已选
+      selectedIds.clear();
+      selectIdMap = {};
+
+      // 清空图片预览 & 价格清单
+      document.getElementById('preview-selected').innerHTML = 'Selected accessory images will appear here';
+      document.getElementById('selected-list').innerHTML = '<li class="empty">No items selected yet</li>';
+
+      // 重建映射 + 重渲染按钮
+      buildItemMap();
+      renderAllButtons();
+
+      // 切换按钮高亮
+      document.querySelectorAll('.src-btn').forEach(b =>
+        b.classList.toggle('selected', b.dataset.src === src));
+
+      // 设置默认值（你手动补的默认 id 函数，按数据源分支）
+      setDefaultSelectionBySource(src);
+
+      updateUI();
+    }
+    // ================== 3. 渲染按钮 ==================
 
     // ================== 3. 渲染按钮 ==================
     function renderButtons(containerId, items, type) {
@@ -666,24 +954,31 @@
       let subtotal = items.reduce((s, it) => s + it.price, 0);
 
       // 折扣
-      let discount = 10;
-      // for (const tier of SHIPPING_DATA.calculatorFormula.discountTiers) {
-      //   if (subtotal >= tier.minOrderSubtotal) { discount = tier.discountUsd; break; }
-      // }
-      // 如果选了套餐，套餐本身有折扣，取最大
-      // if (selectedPackageId) {
-      //   const pkg = PRODUCT_DATA.recommendedTurnkeyPackages.find(p => p.packageId === selectedPackageId);
-      //   if (pkg && pkg.discountUsd > discount) discount = pkg.discountUsd;
-      // }
+      let discount = globalDiscountUsd;
+
 
       // 运费
-      const shippingCost = getShippingCost();
-      // 总价
+      let shippingCost = getShippingCost();
+
       const grandTotal = subtotal - discount + shippingCost;
 
+      // if (customShippingEnabled) {
+      //   const cs = getCustomShipping();
+      //   shippingCost = cs.usd;
+      // }
+      // 总价
+      // const grandTotal = subtotal - discount + shippingCost;
       document.getElementById('subtotal').textContent = '$' + subtotal.toFixed(0);
-      document.getElementById('shipping-cost').textContent = '$' + shippingCost.toFixed(0);
+      document.getElementById('shipping-cost').textContent = '$' + (isFinite(shippingCost) ? shippingCost.toFixed(0) : '0');
+
       document.getElementById('grand-total').textContent = '$' + grandTotal.toFixed(0);
+      if (customShippingEnabled) {
+        const cs = getCustomShipping();
+        const infoEl = document.getElementById('shipping-info');
+        infoEl.style.display = 'block';
+        infoEl.innerHTML =
+          `Custom: ${cs.weight.toFixed(1)} kg × ¥${cs.unitPrice}/kg + ¥${cs.surcharge} surcharge = ¥${cs.rmb.toFixed(0)} (≈ $${cs.usd.toFixed(0)})`;
+      }
 
       const discountRow = document.getElementById('discount-row');
       if (discount > 0) {
@@ -745,21 +1040,35 @@
         .reduce((sum, it) => sum + (Number(it.weight) || 0), 0);
     }
 
+    function getCustomShipping() {
+      const unitPrice = Number(document.getElementById('custom-unit-price').value) || 0;   // RMB/kg
+      const surcharge = Number(document.getElementById('custom-surcharge').value) || 0;   // RMB
+      const weight = getTotalWeight();
+      const rmb = weight * unitPrice + surcharge;          // RMB 总运费
+      const usd = rmb * RMB_TO_USD;                        // 换算 USD
+      return { unitPrice, surcharge, weight, rmb, usd };
+    }
+
     function getShippingCost() {
+      if (customShippingEnabled) {
+        return getCustomShipping().usd;   // 已是 USD
+      }
       const s = getSelectedScheme();
       if (!s) return 0;
       const rmb = getTotalWeight() * s.unitPricePerKg + s.fixedFeePerShipment;
       return rmb * RMB_TO_USD;
     }
-    function setDeaultSelection() {
-      // 默认选中三件套
-      const defaultBoothId = '1wood_booth_opt1';
-      const defaultPrinterStandId = '2acc_stand_11';
-      const defaultLightId = '3godox_ms200v';
-
-      toggleItem(defaultBoothId, 'baseBoothModels');
-      toggleItem(defaultPrinterStandId, 'printerStands');
-      toggleItem(defaultLightId, 'lighting');
+    function setDefaultSelectionBySource(src) {
+      if (src === 'wood') {
+        toggleItem('1wood_booth_opt1', 'baseBoothModels');
+        toggleItem('2acc_stand_11', 'printerStands');
+        toggleItem('3godox_ms200v', 'lighting');
+      } else {
+        // TODO: 金属默认 id，你手动补
+        // toggleItem('...', 'baseBoothModels');
+        // toggleItem('...', 'printerStands');
+        // toggleItem('...', 'lighting');
+      }
     }
 
     // ================== 7. 复制报价 ==================
@@ -767,12 +1076,12 @@
       const items = [...selectedIds].map(id => itemMap.get(id)).filter(Boolean)
         .sort((a, b) => a.id.at(0) - b.id.at(0));
       const subtotal = items.reduce((s, it) => s + it.price, 0);
-      const discount = subtotal > 0 ? 10 : 0;
+      const discount = globalDiscountUsd;
       const shippingCost = getShippingCost();
 
       const L = ['COVIEN Wooden Photo Booth Quote', '——————————————'];
       if (items.length) {
-        items.forEach(it => L.push('· ' + it.name + '   $' + it.price));
+        items.forEach(it => L.push(`【${it.groupLabel}】：${it.name}   $${it.price}`));
       } else {
         L.push('(No items selected)');
       }
@@ -780,16 +1089,33 @@
       L.push('Merchandise Subtotal: $' + Math.round(subtotal));
       if (discount > 0) L.push('Order Discount: -$' + Math.round(discount));
 
-      const country = SHIPPING_DATA.data.find(c => c.countryCn === countrySel.value);
-      if (country) {
-        L.push('Destination Country: ' + country.country);
-        const s = getSelectedScheme();
-        if (s) {
-          L.push('Shipping Method: ' + s.mode + ' (' + s.transitTime + ')');
-          L.push('Chargeable Weight: ' + getTotalWeight().toFixed(1) + ' kg');
-          L.push('Estimated Shipping: $' + Math.round(shippingCost));
+      if (customShippingEnabled) {
+        const cs = getCustomShipping();
+        L.push('Custom Shipping: ' + cs.weight.toFixed(1) + ' kg × ¥' + cs.unitPrice + '/kg + ¥' + cs.surcharge + ' surcharge = ¥' + Math.round(cs.rmb) + ' (≈ $' + Math.round(cs.usd) + ')');
+      } else {
+        const country = SHIPPING_DATA.data.find(c => c.countryCn === countrySel.value);
+        if (country) {
+          // L.push('Destination Country: ' + country.country);
+          const s = getSelectedScheme();
+          if (s) {
+            L.push('Shipping Method: ' + s.mode + ' (' + s.transitTime + ')');
+            // L.push('Chargeable Weight: ' + getTotalWeight().toFixed(1) + ' kg');
+            // L.push('Estimated Shipping: $' + Math.round(shippingCost));
+          }
         }
       }
+
+
+      // const country = SHIPPING_DATA.data.find(c => c.countryCn === countrySel.value);
+      // if (country) {
+      //   L.push('Destination Country: ' + country.country);
+      //   const s = getSelectedScheme();
+      //   if (s) {
+      //     L.push('Shipping Method: ' + s.mode + ' (' + s.transitTime + ')');
+      //     L.push('Chargeable Weight: ' + getTotalWeight().toFixed(1) + ' kg');
+      //     L.push('Estimated Shipping: $' + Math.round(shippingCost));
+      //   }
+      // }
       L.push('Grand Total: $' + Math.round(subtotal - discount + shippingCost));
       L.push('');
       L.push('* Reference quote only. Final price is subject to official confirmation.');
@@ -815,14 +1141,71 @@
       }
     });
 
+    document.querySelectorAll('.src-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.src === currentSource) return;
+        switchDataSource(btn.dataset.src);
+      });
+    });
+    document.getElementById('custom-surcharge').addEventListener('input', updateUI);
+    document.getElementById('custom-unit-price').addEventListener('input', updateUI);
+
+
+    document.getElementById('custom-shipping-toggle').addEventListener('change', function () {
+      customShippingEnabled = this.checked;
+      const box = document.getElementById('custom-shipping-box');
+      box.style.display = customShippingEnabled ? 'block' : 'none';
+
+      // 隐藏/显示国家与运输方式下拉（含 label 与 shipping-info）
+      const countrySelEl = document.getElementById('country-select');
+      const methodSelEl = document.getElementById('method-select');
+      const shipInfoEl = document.getElementById('shipping-info');
+      const hide = customShippingEnabled;
+      countrySelEl.style.display = hide ? 'none' : '';
+      methodSelEl.style.display = hide ? 'none' : '';
+      shipInfoEl.style.display = hide ? 'none' : '';
+      // 上面三个所在的 label「Destination Country」若想一并隐藏，
+      // 给该 label 加 id="country-label" 再一并切 display。
+
+      updateUI();
+    });
+
     // ================== 初始化 ==================
+    buildItemMap();
+    renderAllButtons();
     updateUI();
+    setDefaultSelectionBySource('wood');
     // ================== 选中默认三件套 ==================
-    setDeaultSelection();
+    // setDeaultSelection();
 
 
   </script>
-
+  <footer class="site-footer" style="background:#1a202c;color:#cbd5e0;padding:30px 0;margin-top:40px;">
+    <div class="container">
+      <div style="display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between;">
+        <div>
+          <p style="margin:0 0 6px;font-weight:700;color:#fff;">COVIEN</p>
+          <p style="margin:0;font-size:13px;line-height:1.6;">
+            AliBabaShop: <a href="https://snaphub.en.alibaba.com/" style="color:#72e07a;">snaphub.en.alibaba.com</a><br>
+            Email: wzy4072@163.com / stephon4072@gmail.com<br>
+            WhatsApp: +86 18565350364
+          </p>
+        </div>
+        <div>
+          <p style="margin:0 0 6px;font-weight:700;color:#fff;">More</p>
+          <p style="margin:0;font-size:13px;line-height:1.8;">
+            <a href="videos.html" style="color:#cbd5e0;">Related Videos</a><br>
+            <a href="PlugStandard.html" style="color:#cbd5e0;">Plug Standard</a><br>
+            <a href="gallery.html" style="color:#cbd5e0;">Background Wall Pattern</a><br>
+            <a href="download.html" style="color:#cbd5e0;">Software Download</a>
+          </p>
+        </div>
+      </div>
+      <p style="margin:18px 0 0;font-size:12px;color:#94a3b8;text-align:center;">
+        Designed and Developed by <a href="/" style="color:#72e07a;">COVIEN</a>
+      </p>
+    </div>
+  </footer>
 </body>
 
 </html>
