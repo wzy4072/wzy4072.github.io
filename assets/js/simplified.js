@@ -632,7 +632,8 @@ const PRODUCT_DATA_METAL = {
   //   { "packageId": "pkg_turnkey_complete", "packageNameCn": "一站式全套商用豪华包 (到手即用)", "packagePriceUsd": 2480, "discountUsd": 100 }
   // ]
 };
-
+const computerInfo =
+  "Intel Core i5 6th Gen processor, 8GB RAM and 256GB SSD(Computer configuration is optional);Bluetooth and Wi-Fi support;Integrated power system;Adjustable camera mount;";
 const PRODUCT_DATA = {
   currency: "USD",
   dataVersion: "2026.10",
@@ -643,7 +644,9 @@ const PRODUCT_DATA = {
       nameCn: "Dual Sided PC + iPad",
       nameEn: "",
       introduction:
-        "18.5 inch touchscreen with built-in PC;Intel Core i5 6th Gen processor, 8GB RAM and 256GB SSD;Built-in speaker and cooling fan;Bluetooth and Wi-Fi support;Integrated power system;Adjustable camera mount;Front iPad slot panel;Protective flight case packaging",
+        "18.5 inch touchscreen with built-in PC;Front iPad slot panel;" +
+        computerInfo +
+        "Built-in speaker and cooling fan;With Flight Case",
       weight: 29,
       priceUsd: 820,
     },
@@ -653,7 +656,9 @@ const PRODUCT_DATA = {
       nameCn: "Dual Sided Dual Touchscreen",
       nameEn: "",
       introduction:
-        "Dual touchscreen design: 18.5 inch + 14 inch ;Built-in PC configuration;Integrated power system;Adjustable camera mount;Wooden enclosure with vintage styling;Supports customizable accessories and finishe",
+        "Dual touchscreen design: 18.5 inch + 14/13.3 inch ;" +
+        computerInfo +
+        "Built-in speaker and cooling fan;With Flight Case",
       weight: 29,
       priceUsd: 1013,
     },
@@ -662,7 +667,8 @@ const PRODUCT_DATA = {
       id: "1wood_booth_opt3",
       nameCn: "Single Sided iPad + DSLR",
       nameEn: "",
-      introduction: "",
+      introduction:
+        "lightweight design;Integrated power system;Adjustable camera mount;With Flight Case;",
       weight: 29,
       priceUsd: 450,
     },
@@ -672,7 +678,9 @@ const PRODUCT_DATA = {
       nameCn: '15.6" Touchscreen with Printer Support',
       nameEn: "",
       introduction:
-        '15.6" horizontal touchscreen with built-in PC;          Printer-compatible design with pull-out photo drawer;          Camera mounting position;          LED fill light;          Three-leg stand;          Natural oak-style wooden finish;          Compatible with DNP DS620 printer;',
+        '15.6" horizontal touchscreen with built-in PC;' +
+        computerInfo +
+        "Built-in speaker and cooling fan;Printer-compatible design with pull-out photo drawer; LED fill light; Compatible with printer;With Flight Case",
       weight: 29,
       priceUsd: 1200,
     },
@@ -681,7 +689,10 @@ const PRODUCT_DATA = {
       id: "1wood_booth_opt5",
       nameCn: 'Single Sided 14" Touchscreen',
       nameEn: "",
-      introduction: "",
+      introduction:
+        "14 inch touchscreen with built-in PC;Front iPad slot panel;" +
+        computerInfo +
+        "Built-in speaker and cooling fan;With Flight Case",
       weight: 29,
       priceUsd: 820,
     },
@@ -690,7 +701,8 @@ const PRODUCT_DATA = {
       id: "1wood_booth_opt6",
       nameCn: "Single Sided iPad Shell",
       nameEn: "",
-      introduction: "",
+      introduction:
+        "lightweight design;Integrated power system;No need for a camera and flash;With Flight Case;",
       weight: 29,
       priceUsd: 495,
     },
@@ -699,7 +711,10 @@ const PRODUCT_DATA = {
       id: "1wood_booth_opt7",
       nameCn: 'Single Sided 15.6" Touchscreen',
       nameEn: "",
-      introduction: "",
+      introduction:
+        '15.6" horizontal touchscreen with built-in PC;' +
+        computerInfo +
+        "Built-in speaker and cooling fan;With Flight Case",
       weight: 29,
       priceUsd: 850,
     },
@@ -711,7 +726,7 @@ const PRODUCT_DATA = {
         showImg: true,
         id: "2acc_stand_11",
         nameCn: "For DPN RX1HS / HITI P525L Printer",
-        introduction: "",
+        introduction: "With Flight Case;",
         weight: 27,
         priceUsd: 250,
       },
@@ -719,7 +734,7 @@ const PRODUCT_DATA = {
         showImg: true,
         id: "2acc_stand_12",
         nameCn: "For DNP DS620 Printer",
-        introduction: "",
+        introduction: "With Flight Case;",
         weight: 27,
         priceUsd: 250,
       },
@@ -727,7 +742,7 @@ const PRODUCT_DATA = {
         showImg: true,
         id: "2acc_stand_15",
         nameCn: "Detachable style, packed in cardboard boxes",
-        introduction: "",
+        introduction: "With Flight Case;",
         weight: 18,
         priceUsd: 210,
       },
@@ -735,7 +750,7 @@ const PRODUCT_DATA = {
         showImg: false,
         id: "2acc_stand_14",
         nameCn: "Customizable to Fit QW410, D70 and Other Printers",
-        introduction: "",
+        introduction: "With Flight Case;",
         weight: 27,
         priceUsd: 280,
       },
