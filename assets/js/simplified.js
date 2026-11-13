@@ -1,18 +1,21 @@
 // ===================================静态数据==================================
+const computerInfo =
+  "Intel Core i5 6th Gen processor, 8GB RAM and 256GB SSD(Computer configuration is optional);Bluetooth and Wi-Fi support;Integrated power system;Adjustable camera mount;";
 const printersData = [
   {
     showImg: true,
     id: "5acc_printer_rx1hs",
     nameCn: "DNP RX1HS",
     introduction: "",
-    weight: 20,
+    weight: 19,
     priceUsd: 680,
   },
   {
     showImg: false,
     id: "5acc_printer_rx1hspaper",
     nameCn: "DNP RX1HS Photo Paper",
-    introduction: "",
+    introduction:
+      "1、一箱2卷，共1400张6寸；单卷相纸容量700张；2、可以打印4*6寸照片（可裁切为2张6*2寸照片）;",
     weight: 10,
     priceUsd: 250,
   },
@@ -21,7 +24,7 @@ const printersData = [
     id: "5acc_printer_ds620",
     nameCn: "DNP DS620",
     introduction: "",
-    weight: 20,
+    weight: 16,
     priceUsd: 1150,
   },
   {
@@ -132,7 +135,23 @@ const customParts_wooden = [
     nameCn: "motherBoard Update i5-6th-8G",
     introduction: "",
     weight: 0,
-    priceUsd: 20,
+    priceUsd: 45,
+  },
+  {
+    showImg: false,
+    id: "7audio_motherBoard2",
+    nameCn: "motherBoard Update i5-8th-16G",
+    introduction: "",
+    weight: 0,
+    priceUsd: 168,
+  },
+  {
+    showImg: false,
+    id: "7audio_motherBoard3",
+    nameCn: "motherBoard Update i5-12th-16G",
+    introduction: "",
+    weight: 0,
+    priceUsd: 283,
   },
   {
     showImg: true,
@@ -159,12 +178,28 @@ const customParts_wooden = [
     priceUsd: 50,
   },
   {
-    showImg: false,
+    showImg: true,
     id: "7audio_roundpal2",
     nameCn: "Colorful Fan",
     introduction: "",
     weight: 0,
     priceUsd: 20,
+  },
+  {
+    showImg: true,
+    id: "7audio_roundpal3",
+    nameCn: "FlightCase",
+    introduction: "for metal printer stand",
+    weight: 13,
+    priceUsd: 53,
+  },
+  {
+    showImg: true,
+    id: "7audio_roundpal4",
+    nameCn: "Add wheels",
+    introduction: "Add wheels to the metal photo booth elliptical base",
+    weight: 13,
+    priceUsd: 50,
   },
 ];
 // ===================================静态数据==================================
@@ -433,7 +468,10 @@ const PRODUCT_DATA_METAL = {
       id: "1metal_booth_opt1",
       nameCn: "Oval PC 14 Inch Touch Screen",
       nameEn: "",
-      introduction: "",
+      introduction:
+        "14/13.3 Inch touchscreen with built-in PC;" +
+        computerInfo +
+        "Built-in speaker and cooling fan;With Flight Case",
       weight: 42,
       priceUsd: 680,
     },
@@ -487,7 +525,8 @@ const PRODUCT_DATA_METAL = {
       id: "1metal_booth_opt7",
       nameCn: "Oval-iPad",
       nameEn: "",
-      introduction: "",
+      introduction:
+        "Camera mount; fill light; compatible with all iPad and Surface Pro sizes; includes flight case",
       weight: 42,
       priceUsd: 400,
     },
@@ -533,48 +572,48 @@ const PRODUCT_DATA_METAL = {
       {
         showImg: true,
         id: "2metal_stand_11",
-        nameCn: "For DNP DS620",
-        introduction: "",
-        weight: 14,
+        nameCn: "For DNP DS620-carton",
+        introduction: "carton packing",
+        weight: 10.5 + 3.5,
         priceUsd: 140,
       },
       {
         showImg: true,
         id: "2metal_stand_12",
         nameCn: "For DNP DS620  With Drawer",
-        introduction: "",
-        weight: 27,
+        introduction: "carton packing",
+        weight: 19,
         priceUsd: 170,
       },
       {
         showImg: true,
         id: "2metal_stand_13",
         nameCn: "For DPN RX1HS / HITI P525L ",
-        introduction: "",
-        weight: 18,
+        introduction: "carton packing",
+        weight: 15,
         priceUsd: 140,
       },
       {
         showImg: true,
         id: "2metal_stand_14",
         nameCn: "For DPN RX1HS / HITI P525L With Drawer",
-        introduction: "",
-        weight: 27,
+        introduction: "carton packing",
+        weight: 19,
         priceUsd: 170,
       },
       {
         showImg: true,
         id: "2metal_stand_15",
         nameCn: "For QW410, D70 and Other Printers",
-        introduction: "",
-        weight: 27,
+        introduction: "carton packing",
+        weight: 19,
         priceUsd: 200,
       },
       {
         showImg: true,
         id: "2metal_stand_16",
         nameCn: "Portable universal support frame",
-        introduction: "",
+        introduction: "carton packing",
         weight: 19,
         priceUsd: 99,
       },
@@ -583,7 +622,7 @@ const PRODUCT_DATA_METAL = {
       {
         showImg: true,
         id: "3nice_GY180",
-        nameCn: "NiceFoto GY180+Softbox Umbrella",
+        nameCn: "NiceFoto GY180+Softbox Umbrella+Flash Trigger",
         introduction: "",
         weight: 2,
         priceUsd: 80,
@@ -604,22 +643,6 @@ const PRODUCT_DATA_METAL = {
         weight: 2,
         priceUsd: 160,
       },
-      {
-        showImg: true,
-        id: "3godox_ms3002v",
-        nameCn: "GODOX SK300IIV+Beauty Dish Reflector+Flash Trigger",
-        introduction: "",
-        weight: 2,
-        priceUsd: 160,
-      },
-      {
-        showImg: true,
-        id: "3godox_ms4002v",
-        nameCn: "GODOX SK400IIV+Beauty Dish Reflector+Flash Trigger",
-        introduction: "",
-        weight: 2,
-        priceUsd: 180,
-      },
     ],
     lightStand: lightStandData,
     printers: printersData,
@@ -632,8 +655,7 @@ const PRODUCT_DATA_METAL = {
   //   { "packageId": "pkg_turnkey_complete", "packageNameCn": "一站式全套商用豪华包 (到手即用)", "packagePriceUsd": 2480, "discountUsd": 100 }
   // ]
 };
-const computerInfo =
-  "Intel Core i5 6th Gen processor, 8GB RAM and 256GB SSD(Computer configuration is optional);Bluetooth and Wi-Fi support;Integrated power system;Adjustable camera mount;";
+
 const PRODUCT_DATA = {
   currency: "USD",
   dataVersion: "2026.10",
@@ -759,7 +781,7 @@ const PRODUCT_DATA = {
       {
         showImg: true,
         id: "3nice_GY180",
-        nameCn: "NiceFoto GY180+Softbox Umbrella",
+        nameCn: "NiceFoto GY180+Softbox Umbrella+Flash Trigger",
         introduction: "",
         weight: 2,
         priceUsd: 80,
