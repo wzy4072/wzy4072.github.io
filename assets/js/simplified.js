@@ -8,7 +8,7 @@ const printersData = [
     nameCn: "DNP RX1HS",
     introduction: "",
     weight: 19,
-    priceUsd: 680,
+    priceUsd: 779,
   },
   {
     showImg: false,
@@ -17,7 +17,7 @@ const printersData = [
     introduction:
       "1、一箱2卷，共1400张6寸；单卷相纸容量700张；2、可以打印4*6寸照片（可裁切为2张6*2寸照片）;",
     weight: 10,
-    priceUsd: 250,
+    priceUsd: 243,
   },
   {
     showImg: true,
@@ -25,7 +25,7 @@ const printersData = [
     nameCn: "DNP DS620",
     introduction: "",
     weight: 16,
-    priceUsd: 1150,
+    priceUsd: 1135,
   },
   {
     showImg: false,
@@ -41,7 +41,7 @@ const printersData = [
     nameCn: "DNP QW410",
     introduction: "",
     weight: 20,
-    priceUsd: 580,
+    priceUsd: 636,
   },
   {
     showImg: false,
@@ -49,7 +49,7 @@ const printersData = [
     nameCn: "DNP QW410  Photo Paper",
     introduction: "",
     weight: 10,
-    priceUsd: 90,
+    priceUsd: 95,
   },
   {
     showImg: true,
@@ -57,7 +57,7 @@ const printersData = [
     nameCn: "HITI P525L",
     introduction: "",
     weight: 20,
-    priceUsd: 550,
+    priceUsd: 613,
   },
   {
     showImg: false,
@@ -65,7 +65,7 @@ const printersData = [
     nameCn: "HITI P525L Photo Paper",
     introduction: "",
     weight: 10,
-    priceUsd: 160,
+    priceUsd: 161,
   },
 ];
 const camerasData = [
@@ -75,7 +75,7 @@ const camerasData = [
     nameCn: "Canon EOS R100 Mirrorless Camera Kit (with lens)",
     introduction: "",
     weight: 1,
-    priceUsd: 470,
+    priceUsd: 490,
   },
 ];
 const lightStandData = [
@@ -553,7 +553,7 @@ const PRODUCT_DATA_METAL = {
       id: "1metal_booth_opt10",
       nameCn: "Slim Oval iPad Head",
       nameEn: "",
-      introduction: "",
+      introduction: "With Flight Case",
       weight: 42,
       priceUsd: 400,
     },
