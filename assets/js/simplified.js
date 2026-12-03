@@ -1,6 +1,6 @@
 // ===================================静态数据==================================
 const computerInfo =
-  "Intel Core i5 6th Gen processor, 8GB RAM and 256GB SSD(Computer configuration is optional);Bluetooth and Wi-Fi support;Integrated power system;Adjustable camera mount;";
+  "Intel Core i5 4th Gen processor, 8GB RAM and 256GB SSD(Computer configuration is optional);Bluetooth and Wi-Fi support;Integrated power system;Adjustable camera mount;";
 const printersData = [
   {
     showImg: true,
@@ -76,6 +76,14 @@ const camerasData = [
     introduction: "",
     weight: 1,
     priceUsd: 490,
+  },
+  {
+    showImg: true,
+    id: "acc_cam_canon_r50",
+    nameCn: "Canon EOS R50 Mirrorless Camera Kit (with lens)",
+    introduction: "",
+    weight: 1,
+    priceUsd: 780,
   },
 ];
 const lightStandData = [
@@ -196,7 +204,7 @@ const customParts_wooden = [
   {
     showImg: true,
     id: "7audio_roundpal4",
-    nameCn: "Add wheels",
+    nameCn: "Booth Base Add wheels",
     introduction: "Add wheels to the metal photo booth elliptical base",
     weight: 13,
     priceUsd: 50,
@@ -507,7 +515,7 @@ const PRODUCT_DATA_METAL = {
       id: "1metal_booth_opt5",
       nameCn: "Height Adjustable Replaceable iPad Panel",
       nameEn: "",
-      introduction: "",
+      introduction: "Metal casing, available in black or white; ring-shaped LED light strip with adjustable color, brightness, and running light effects; rear door with lock; L-shaped camera bracket; iPad holder panel (suitable for 10.9/11/12.9/13 inches, can be customized according to model); height-adjustable square column; oval base platform; power cord suitable for your country; packed in a flight case for transportation.",
       weight: 42,
       priceUsd: 380,
     },
@@ -526,7 +534,7 @@ const PRODUCT_DATA_METAL = {
       nameCn: "Oval-iPad",
       nameEn: "",
       introduction:
-        "Camera mount; fill light; compatible with all iPad and Surface Pro sizes; includes flight case",
+        "Camera mount; adjustable LED ring fill light;  lighting remote control;customized front panel tailored to your iPad model;Equipped with a power cord suitable for the local region. includes flight case With wheels",
       weight: 42,
       priceUsd: 400,
     },

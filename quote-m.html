@@ -3,1216 +3,1152 @@
 
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>Wooden Photo Booth Configurator | COVIEN</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes">
+  <title>Wooden Photo Booth Price Configurator | COVIEN</title>
   <meta name="description"
-    content="手机端Wooden Photo Booth Configurator：选择机型、打印机支架、灯光、打印机与相机，即时获取 DDP 门到门运费估算与总价。">
-  <meta name="theme-color" content="#004EA0">
+    content="Configure your wooden photo booth: choose booth model, printer stand, lighting, printers and camera, select destination country and get an estimated DDP shipping cost instantly. COVIEN professional photo booth manufacturer.">
+  <meta name="keywords"
+    content="wooden photo booth configurator, photo booth price calculator, photo booth shipping cost, DDP photo booth, photo booth manufacturer, COVIEN">
+  <meta name="author" content="COVIEN">
+  <meta name="robots" content="index, follow">
   <link rel="canonical" href="https://covien.net/quote-m.html">
-
-  <!-- ===== 桌面端自动跳转 ===== -->
-  <script>
-    (function () {
-      try {
-        var p = new URLSearchParams(location.search);
-        if (p.get('view') === 'desktop') return;            // 强制桌面版
-        var ua = navigator.userAgent || '';
-        var mobileUA = /Android|iPhone|iPod|iPad|Windows Phone|HarmonyOS|Mobile|MicroMessenger|BlackBerry|Opera Mini/i.test(ua);
-        var narrow = window.matchMedia('(max-width: 820px)').matches;
-        if (!mobileUA && !narrow) {
-          location.replace('quote.html' + location.search + location.hash);
-        }
-      } catch (e) { }
-    })();
-  </script>
-
+  <meta property="og:title" content="Wooden Photo Booth Price Configurator | COVIEN">
+  <meta property="og:description"
+    content="Configure your wooden photo booth and get an estimated DDP shipping cost instantly.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://covien.net/quote-m.html">
+  <meta property="og:image" content="https://covien.net/images/photo-booth.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Wooden Photo Booth Price Configurator | COVIEN">
+  <meta name="twitter:description"
+    content="Configure your wooden photo booth and get an estimated DDP shipping cost instantly.">
   <style>
-    :root {
-      --blue: #004EA0;
-      --blue-lt: #0060c0;
-      --blue-bg: #eef5ff;
-      --orange: #ff7722;
-      --text: #0f172a;
-      --text-2: #475569;
-      --text-3: #94a3b8;
-      --line: #e9eef5;
-      --bg: #f2f5f9;
-      --radius: 14px;
-      --safe-b: env(safe-area-inset-bottom, 0px);
-    }
-
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      -webkit-text-size-adjust: 100%;
+      scroll-behavior: smooth;
+      scroll-padding-top: 60px;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #f1f5f9;
+      color: #1e293b;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
       -webkit-tap-highlight-color: transparent;
     }
 
-    html,
-    body {
-      margin: 0;
-      padding: 0;
-    }
-
-    body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      font-size: 14px;
-      line-height: 1.5;
-      -webkit-font-smoothing: antialiased;
-      overscroll-behavior-y: none;
-    }
-
-    body.no-scroll {
-      overflow: hidden;
-    }
-
-    button {
-      font-family: inherit;
-      border: 0;
-      background: none;
-      cursor: pointer;
-      color: inherit;
-    }
-
-    /* ========== 顶部栏 ========== */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 40;
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 12px 14px;
-      padding-top: calc(12px + env(safe-area-inset-top, 0px));
-      background: rgba(255, 255, 255, .94);
-      -webkit-backdrop-filter: saturate(180%) blur(14px);
-      backdrop-filter: saturate(180%) blur(14px);
-      border-bottom: 1px solid var(--line);
-    }
-
-    .back {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      background: #f2f5f9;
-      color: var(--blue);
-      font-size: 17px;
-      font-weight: 700;
+    a {
+      color: #337ab7;
       text-decoration: none;
-      flex: 0 0 auto;
     }
 
-    .back:active {
-      background: #e3ebf5;
+    a:hover,
+    a:focus {
+      color: #23527c;
+      text-decoration: underline;
     }
 
-    .page-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--blue);
-      margin: 0;
-      flex: 1;
-      text-align: center;
-      letter-spacing: -.2px;
+    img {
+      max-width: 100%;
+      height: auto;
+      border: 0;
+      vertical-align: middle;
     }
 
-    .topbar-spacer {
-      width: 34px;
-      flex: 0 0 auto;
-    }
-
-    /* ========== 配置区 ========== */
-    .sections {
-      padding: 12px 12px calc(104px + var(--safe-b));
-    }
-
-    .section {
-      background: #fff;
-      border-radius: var(--radius);
-      box-shadow: 0 2px 10px rgba(15, 23, 42, .05);
-      margin-bottom: 12px;
-      overflow: hidden;
-    }
-
-    .section-head {
-      display: flex;
-      align-items: center;
-      gap: 8px;
+    .container {
+      margin: 0 auto;
+      padding: 0 15px;
       width: 100%;
-      padding: 15px 14px;
-      text-align: left;
     }
 
-    .section-head:active {
-      background: #f8fafc;
+    /* ===== 头部导航（移动简化版） ===== */
+    .navbar {
+      position: relative;
+      min-height: 50px;
+      border: 1px solid transparent;
     }
 
-    .sec-icon {
-      font-size: 16px;
-      line-height: 1;
-      flex: 0 0 auto;
-    }
-
-    .sec-title {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text);
-      flex: 1;
-      min-width: 0;
-      letter-spacing: -.2px;
-    }
-
-    .sec-hint {
-      font-size: 10px;
-      font-weight: 600;
-      color: var(--text-3);
-      background: #f1f5f9;
-      border-radius: 20px;
-      padding: 2px 7px;
-      flex: 0 0 auto;
-    }
-
-    .sec-badge {
-      min-width: 20px;
-      height: 20px;
-      padding: 0 6px;
-      border-radius: 10px;
-      background: #eef2f7;
-      color: var(--text-3);
-      font-size: 11px;
-      font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex: 0 0 auto;
-      transition: .18s;
-    }
-
-    .sec-badge.on {
-      background: var(--blue);
-      color: #fff;
-    }
-
-    .chev {
-      font-size: 15px;
-      color: #c3ccd8;
-      transform: rotate(90deg);
-      transition: transform .22s ease;
-      flex: 0 0 auto;
-      width: 14px;
-      text-align: center;
-    }
-
-    .section.collapsed .chev {
-      transform: rotate(0deg);
-    }
-
-    .section.collapsed .section-body {
-      display: none;
-    }
-
-    /* ---------- 选项 ---------- */
-    .option {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      padding: 11px 14px;
-      border-top: 1px solid var(--line);
-      transition: background .15s;
-      user-select: none;
-      -webkit-user-select: none;
-    }
-
-    .section-body .option:first-child {
-      border-top: 0;
-    }
-
-    .option:active {
-      background: #f7fafd;
-    }
-
-    .option.selected {
-      background: var(--blue-bg);
-    }
-
-    .thumb {
-      width: 52px;
-      height: 52px;
-      flex: 0 0 52px;
-      object-fit: contain;
-      border-radius: 9px;
-      background: #f6f8fb;
-      border: 1px solid var(--line);
-    }
-
-    .opt-main {
-      flex: 1;
-      min-width: 0;
-    }
-
-    .opt-name {
-      font-size: 13.5px;
-      line-height: 1.42;
-      font-weight: 500;
-      color: var(--text);
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-
-    .opt-sub {
-      font-size: 11px;
-      color: var(--text-3);
-      margin-top: 2px;
-    }
-
-    .opt-price {
-      font-size: 14.5px;
-      font-weight: 700;
-      color: var(--blue);
-      white-space: nowrap;
-      flex: 0 0 auto;
-    }
-
-    .check {
-      width: 21px;
-      height: 21px;
-      flex: 0 0 21px;
-      border-radius: 50%;
-      border: 2px solid #cbd5e1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: .16s;
-    }
-
-    .check::after {
-      content: '';
-      width: 9px;
-      height: 5px;
-      border-left: 2px solid #fff;
-      border-bottom: 2px solid #fff;
-      transform: rotate(-45deg) translateY(-1px);
-      opacity: 0;
-      transition: opacity .16s;
-    }
-
-    .option.selected .check {
-      background: var(--blue);
-      border-color: var(--blue);
-    }
-
-    .option.selected .check::after {
-      opacity: 1;
-    }
-
-    /* ========== 底部结算条 ========== */
-    .bottom-bar {
+    .navbar-fixed-top {
       position: fixed;
-      left: 0;
       right: 0;
-      bottom: 0;
-      z-index: 50;
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 14px calc(10px + var(--safe-b));
+      left: 0;
+      top: 0;
+      z-index: 1030;
+      border-width: 0 0 1px;
+    }
+
+    .navbar-custom {
       background: #fff;
-      border-top: 1px solid var(--line);
-      box-shadow: 0 -6px 24px rgba(15, 23, 42, .08);
+      border-color: #e7e7e7;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, .08);
     }
 
-    .bb-left {
-      flex: 1;
-      min-width: 0;
+    .navbar-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 15px;
     }
 
-    .bb-label {
-      font-size: 11px;
-      color: var(--text-3);
-      line-height: 1.3;
+    .navbar-header .logo img {
+      height: 30px;
+      width: auto;
+      margin: 8px 0;
     }
 
-    .bb-label b {
-      color: var(--blue);
-      font-weight: 700;
+    .nav-toggle-btn {
+      display: block;
+      background: transparent;
+      border: 1px solid #ddd;
+      border-radius: 4px;
+      padding: 8px 12px;
+      font-size: 20px;
+      line-height: 1;
+      color: #333;
+      cursor: pointer;
     }
 
-    .bb-total {
-      font-size: 22px;
-      font-weight: 800;
-      color: var(--orange);
-      line-height: 1.15;
-      letter-spacing: -.5px;
+    .nav-menu {
+      display: none;
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      background: #fff;
+      border-top: 1px solid #e7e7e7;
     }
 
-    .bb-btn {
-      flex: 0 0 auto;
+    .nav-menu.open {
+      display: block;
+    }
+
+    .nav-menu li a {
+      display: block;
       padding: 12px 20px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--blue-lt), var(--blue));
-      color: #fff;
-      font-size: 14.5px;
-      font-weight: 700;
-      box-shadow: 0 6px 16px rgba(0, 78, 160, .26);
-      transition: .18s;
+      color: #333;
+      font-size: 15px;
+      border-bottom: 1px solid #f1f5f9;
     }
 
-    .bb-btn:active {
-      transform: scale(.97);
+    .nav-menu li a:hover {
+      background: #f5f5f5;
+      text-decoration: none;
     }
 
-    .bb-btn:disabled {
-      opacity: .35;
-      box-shadow: none;
-    }
-
-    /* ========== 遮罩 & 抽屉 ========== */
-    .mask {
-      position: fixed;
-      inset: 0;
-      z-index: 55;
-      background: rgba(15, 23, 42, .48);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity .28s ease;
-    }
-
-    .mask.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .sheet {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      z-index: 60;
-      height: 92vh;
-      height: 92dvh;
+    .app-wrap {
+      padding-top: 60px;
+      flex: 1;
       display: flex;
       flex-direction: column;
+    }
+
+    /* ===== 来源切换 ===== */
+    .source-switch {
+      text-align: center;
+      padding: 10px 16px 12px;
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .src-btn {
+      padding: 8px 22px;
+      border-radius: 22px;
+      border: 1.5px solid #cbd5e0;
       background: #fff;
-      border-radius: 20px 20px 0 0;
-      transform: translateY(102%);
-      transition: transform .34s cubic-bezier(.32, .72, 0, 1);
-      will-change: transform;
-    }
-
-    .sheet.open {
-      transform: translateY(0);
-    }
-
-    .sheet-grabber {
-      width: 40px;
-      height: 4px;
-      border-radius: 2px;
-      background: #e2e8f0;
-      margin: 8px auto 0;
-      flex: 0 0 auto;
-    }
-
-    .sheet-head {
-      display: flex;
-      align-items: center;
-      padding: 10px 16px 8px;
-      flex: 0 0 auto;
-    }
-
-    .sheet-head h2 {
-      font-size: 17px;
-      font-weight: 700;
-      margin: 0;
+      font-size: 14px;
+      font-weight: 600;
+      color: #334155;
+      cursor: pointer;
       flex: 1;
-      color: var(--text);
+      max-width: 180px;
     }
 
-    .sheet-close {
-      width: 30px;
-      height: 30px;
-      border-radius: 50%;
-      background: #f1f5f9;
-      color: var(--text-2);
-      font-size: 13px;
+    .src-btn.selected {
+      background: #004EA0;
+      border-color: #004EA0;
+      color: #fff;
+    }
+
+    /* ===== 主布局：移动端单列 ===== */
+    .app {
       display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .sheet-body {
-      flex: 1;
-      overflow-y: auto;
-      -webkit-overflow-scrolling: touch;
-      padding: 0 16px 16px;
-    }
-
-    .block {
-      background: #f8fafc;
-      border: 1px solid var(--line);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 12px;
-    }
-
-    .block-head {
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-2);
-      text-transform: uppercase;
-      letter-spacing: .4px;
-      margin-bottom: 10px;
-    }
-
-    /* 已选清单 */
-    .sel-list {
-      list-style: none;
-      margin: 0;
-      padding: 0;
-      max-height: 190px;
-      overflow-y: auto;
-    }
-
-    .sel-list li {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 7px 0;
-      border-bottom: 1px dashed #e2e8f0;
-      font-size: 13px;
-    }
-
-    .sel-list li:last-child {
-      border-bottom: 0;
-    }
-
-    .sel-list .empty {
-      color: var(--text-3);
-      font-style: italic;
-      justify-content: center;
-      padding: 16px 0;
-      font-size: 12.5px;
-    }
-
-    .sel-name {
-      flex: 1;
-      min-width: 0;
-      color: var(--text-2);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
-    }
-
-    .sel-price {
-      font-weight: 700;
-      color: var(--blue);
-      white-space: nowrap;
-      font-size: 13px;
-    }
-
-    .sel-del {
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: #e8eef5;
-      color: #94a3b8;
-      font-size: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex: 0 0 auto;
-    }
-
-    .sel-del:active {
-      background: #ffdcdc;
-      color: #e11d48;
-    }
-
-    /* 下拉框 */
-    .sel-input {
+      flex-direction: column;
+      gap: 16px;
+      max-width: 1500px;
+      margin: 0 auto;
       width: 100%;
-      padding: 11px 12px;
-      border-radius: 10px;
-      border: 1px solid #cbd5e0;
+      flex: 1;
+      padding: 0 12px 20px;
+    }
+
+    .leftblock {
+      flex: none;
+      width: 100%;
+      height: fit-content;
+    }
+
+    /* 左侧配置区 */
+    .config {
       background: #fff;
-      font-size: 13.5px;
-      color: var(--text);
-      margin-bottom: 8px;
-      appearance: none;
-      -webkit-appearance: none;
-      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%2394a3b8' d='M6 8L0 0h12z'/%3E%3C/svg%3E");
-      background-repeat: no-repeat;
-      background-position: right 12px center;
-      padding-right: 32px;
-    }
-
-    .sel-input:disabled {
-      background-color: #f1f5f9;
-      color: var(--text-3);
-    }
-
-    .sel-input:last-of-type {
+      border-radius: 16px;
+      padding: 14px 16px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .06);
       margin-bottom: 0;
     }
 
-    /* 运费详情 */
-    .ship-info {
+    .config h2 {
+      font-size: 17px;
+      margin-bottom: 14px;
+      color: #004EA0;
+      text-align: center;
       margin-top: 8px;
     }
 
-    .ship-info:empty {
-      display: none;
+    .config hr {
+      border: 0;
+      border-top: 1px solid #e2e8f0;
+      margin: 18px 0;
     }
 
-    .si-row {
-      display: flex;
-      justify-content: space-between;
+    .group {
+      margin-bottom: 18px;
+    }
+
+    .group-title {
       font-size: 12px;
-      padding: 3px 0;
-      color: var(--text-3);
+      font-weight: 700;
+      color: #475569;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
-    .si-row b {
-      color: var(--text-2);
+    .group-title .badge {
+      background: #e2e8f0;
+      color: #475569;
+      padding: 2px 10px;
+      border-radius: 20px;
+      font-size: 11px;
       font-weight: 600;
     }
 
-    /* 价格行 */
-    .row {
+    .btn-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .opt-btn {
+      background: #fff;
+      border: 1.5px solid #cbd5e0;
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 13px;
+      font-weight: 500;
+      color: #334155;
+      cursor: pointer;
+      transition: .15s;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      width: 100%;
+      /* 移动端全宽 */
+      text-align: left;
+      line-height: 1.4;
+    }
+
+    .opt-btn .price {
+      font-size: 16px;
+      color: #004EA0;
+      font-weight: 700;
+      margin-top: 2px;
+      margin-left: 0;
+    }
+
+    .opt-btn:hover {
+      border-color: #004EA0;
+      background: #f0fffe;
+    }
+
+    .opt-btn.selected {
+      background: #004EA0;
+      border-color: #004EA0;
+      color: #fff;
+    }
+
+    .opt-btn.selected .price {
+      color: #e0fffe;
+    }
+
+    /* 套餐包按钮特殊样式（保留） */
+    .package-btn {
+      border-color: #ffcc22;
+      background: #fffef5;
+    }
+
+    .package-btn:hover {
+      border-color: #ff7722;
+      background: #fff8e6;
+    }
+
+    .package-btn.selected {
+      background: #ff7722;
+      border-color: #ff7722;
+      color: #fff;
+    }
+
+    .package-btn.selected .price {
+      color: #ffe6cc;
+    }
+
+    /* ===== 右侧汇总区 ===== */
+    .rightblock {
+      flex: none;
+      width: 100%;
+      position: static;
+      height: fit-content;
+    }
+
+    .summary {
+      background: #fff;
+      border-radius: 16px;
+      padding: 16px 14px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, .06);
+      margin-bottom: 16px;
+    }
+
+    .summary h2 {
+      font-size: 17px;
+      margin-bottom: 14px;
+      color: #0f172a;
+      padding-bottom: 10px;
+      border-bottom: 2px solid #e2e8f0;
+    }
+
+    .preview-selected {
+      font-size: 13px;
+      color: #64748b;
+      min-height: 40px;
+    }
+
+    .preview-selected .preview-item {
+      display: inline-block;
+      margin-right: 6px;
+      margin-bottom: 6px;
+    }
+
+    .preview-item img {
+      width: 50px;
+      height: 50px;
+      border: 1px solid #004EA0;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, .08);
+      border-radius: 6px;
+      object-fit: cover;
+    }
+
+    .preview-item img:nth-child(1) {
+      width: 100px;
+      height: 100px;
+    }
+
+    .selected-list {
+      list-style: none;
+      min-height: 80px;
+      max-height: 220px;
+      overflow-y: auto;
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 6px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 14px;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .selected-list li {
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      padding: 6px 0;
-      font-size: 14px;
-      color: var(--text-2);
-    }
-
-    .row.discount {
-      color: var(--orange);
-    }
-
-    .row.total {
-      margin-top: 6px;
-      padding-top: 12px;
-      border-top: 2px solid var(--blue);
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .row.total span:last-child {
-      font-size: 24px;
-      font-weight: 800;
-      color: var(--orange);
-      letter-spacing: -.5px;
-    }
-
-    .note {
-      font-size: 11.5px;
-      line-height: 1.65;
-      color: #8a97a8;
-      background: #fff8e6;
-      border: 1px solid #fde68a;
-      border-radius: 10px;
-      padding: 10px 12px;
-      margin: 0 0 8px;
-    }
-
-    .sheet-foot {
-      flex: 0 0 auto;
-      padding: 10px 16px calc(10px + var(--safe-b));
-      border-top: 1px solid var(--line);
-      background: #fff;
-    }
-
-    .cta {
-      width: 100%;
-      padding: 14px;
-      border-radius: 12px;
-      background: linear-gradient(135deg, var(--blue-lt), var(--blue));
-      color: #fff;
-      font-size: 15px;
-      font-weight: 700;
-      box-shadow: 0 6px 16px rgba(0, 78, 160, .24);
-      transition: transform .15s;
-    }
-
-    .cta:active {
-      transform: scale(.985);
-    }
-
-    /* Toast */
-    .toast {
-      position: fixed;
-      left: 50%;
-      bottom: calc(96px + var(--safe-b));
-      transform: translate(-50%, 12px);
-      z-index: 80;
-      background: rgba(15, 23, 42, .9);
-      color: #fff;
+      padding: 8px 6px;
       font-size: 13px;
-      padding: 10px 18px;
-      border-radius: 22px;
-      opacity: 0;
-      pointer-events: none;
-      transition: .25s ease;
+      border-bottom: 1px dashed #e2e8f0;
+      color: #334155;
+      gap: 8px;
+    }
+
+    .selected-list li:last-child {
+      border-bottom: none;
+    }
+
+    .selected-list .empty {
+      color: #94a3b8;
+      text-align: center;
+      padding: 20px 0;
+      font-style: italic;
+    }
+
+    .selected-list .price-tag {
+      font-weight: 600;
+      color: #004EA0;
       white-space: nowrap;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translate(-50%, 0);
+    .shipping-section {
+      background: #f8fafc;
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 14px;
+      border: 1px solid #e2e8f0;
     }
 
-    /* 小屏微调 */
-    @media (max-width: 360px) {
-      .opt-name {
+    .shipping-section label {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #475569;
+      margin-bottom: 6px;
+    }
+
+    .shipping-section select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e0;
+      background: #fff;
+      font-size: 14px;
+      margin-bottom: 10px;
+      -webkit-appearance: none;
+      appearance: none;
+      background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%22292.4%22%20height%3D%22292.4%22%3E%3Cpath%20fill%3D%22%23333%22%20d%3D%22M287%2069.4a17.6%2017.6%200%200%200-13-5.4H18.4c-5%200-9.3%201.8-12.9%205.4A17.6%2017.6%200%200%200%200%2082.2c0%205%201.8%209.3%205.4%2012.9l128%20127.9c3.6%203.6%207.8%205.4%2012.8%205.4s9.2-1.8%2012.8-5.4L287%2095c3.5-3.5%205.4-7.8%205.4-12.8%200-5-1.9-9.2-5.5-12.8z%22%2F%3E%3C%2Fsvg%3E");
+      background-repeat: no-repeat;
+      background-position: right 12px top 50%;
+      background-size: 12px auto;
+    }
+
+    .shipping-section select:last-child {
+      margin-bottom: 0;
+    }
+
+    .shipping-info {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 8px;
+      line-height: 1.5;
+    }
+
+    .calc-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      padding: 6px 0;
+      color: #475569;
+    }
+
+    .calc-row.discount {
+      color: #ff7722;
+    }
+
+    .calc-row.total {
+      font-size: 18px;
+      font-weight: 700;
+      color: #0f172a;
+      border-top: 2px solid #004EA0;
+      padding-top: 14px;
+      margin-top: 10px;
+    }
+
+    .calc-row.total span:last-child {
+      color: #004EA0;
+    }
+
+    #grand-total {
+      font-size: 24px;
+      color: #ff7722;
+    }
+
+    .note {
+      font-size: 11px;
+      color: #94a3b8;
+      background: #f1f5f9;
+      padding: 10px;
+      border-radius: 8px;
+      margin-top: 14px;
+      line-height: 1.6;
+    }
+
+    .price-disclaimer {
+      font-size: 12px;
+      color: #b45309;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 10px;
+      margin-top: 12px;
+      line-height: 1.5;
+    }
+
+    #copy-quote-btn {
+      width: 100%;
+      margin-top: 12px;
+      padding: 14px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #0060c0, #004EA0);
+      color: #fff;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      border: none;
+      box-shadow: 0 6px 16px rgba(0, 78, 160, .24);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    /* 自定义运费输入框 */
+    #custom-shipping-box input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid #cbd5e0;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+
+    /* 移动端隐藏桌面版的不必要元素 */
+    .shipselect1,
+    .shipselect2,
+    .shipselect3 {
+      width: 100% !important;
+    }
+
+    /* ===== 页脚 ===== */
+    .site-footer {
+      background: #1a202c;
+      color: #cbd5e0;
+      padding: 24px 0 20px;
+      margin-top: 20px;
+    }
+
+    .site-footer .container {
+      padding: 0 20px;
+    }
+
+    .site-footer .footer-flex {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .site-footer p {
+      margin: 0;
+      font-size: 13px;
+      line-height: 1.7;
+    }
+
+    .site-footer .footer-title {
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 6px;
+      font-size: 15px;
+    }
+
+    .site-footer a {
+      color: #72e07a;
+    }
+
+    .site-footer .footer-links a {
+      color: #cbd5e0;
+      display: inline-block;
+      padding: 2px 0;
+    }
+
+    .site-footer .footer-links a:hover {
+      color: #fff;
+    }
+
+    .site-footer .copyright {
+      margin-top: 20px;
+      font-size: 12px;
+      color: #94a3b8;
+      text-align: center;
+    }
+
+    /* 小屏适配 */
+    @media (max-width: 480px) {
+      .config {
+        padding: 12px 12px;
+      }
+
+      .summary {
+        padding: 14px 12px;
+      }
+
+      .headtitle {
+        font-size: 22px;
+        padding: 0 12px 6px;
+      }
+
+      .subtitle {
+        font-size: 13px;
+        padding: 0 12px 18px;
+      }
+
+      .src-btn {
+        padding: 7px 12px;
         font-size: 13px;
       }
 
-      .bb-total {
-        font-size: 20px;
+      .opt-btn {
+        font-size: 12px;
+        padding: 7px 10px;
       }
 
-      .bb-btn {
-        padding: 11px 16px;
-        font-size: 14px;
+      .opt-btn .price {
+        font-size: 15px;
       }
     }
   </style>
 </head>
 
 <body>
-
-  <header class="topbar">
-    <a class="back" href="index.html" aria-label="Back to home">←</a>
-    <h1 class="page-title">Wooden Photo Booth Configurator</h1>
-    <div class="topbar-spacer"></div>
-  </header>
-
-  <main class="sections" id="sections"></main>
-
-  <div class="bottom-bar">
-    <div class="bb-left">
-      <div class="bb-label"> <b id="bb-count">0</b> selected</div>
-      <div class="bb-total" id="bb-total">$0</div>
+  <!-- 头部导航（移动端） -->
+  <nav class="navbar navbar-fixed-top navbar-custom">
+    <div class="container" style="padding:0;">
+      <div class="navbar-header">
+        <a class="logo" href="index.html">
+          <img src="assets/images/logo.png" alt="COVIEN Logo" width="120" height="30"
+            style="height:30px;width:auto;margin:0;" fetchpriority="high" decoding="async">
+        </a>
+        <button class="nav-toggle-btn" id="navToggle" aria-label="Menu">☰</button>
+      </div>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html#about">About</a></li>
+        <li><a href="index.html#speakers">Products</a></li>
+        <li><a href="index.html#schedule">Factory</a></li>
+        <li><a href="index.html#faq">FAQ</a></li>
+        <li><a href="index.html#partner">Users</a></li>
+        <li><a href="index.html#location">Contact</a></li>
+      </ul>
     </div>
-    <button class="bb-btn" id="bb-btn" disabled>View Quote →</button>
+  </nav>
+
+  <div class="app-wrap">
+    <!-- 来源切换 -->
+    <div class="source-switch">
+      <button class="src-btn selected" data-src="wood">Wooden Booth</button>
+      <button class="src-btn" data-src="metal">Metal Booth</button>
+    </div>
+
+    <!-- 主布局 -->
+    <div class="app">
+      <!-- 左侧配置区（移动端全宽） -->
+      <div class="leftblock">
+        <div class="config">
+          <h2>Configure Main Photo Booth Accessories</h2>
+
+          <div class="group">
+            <div class="group-title">Booth Model <span class="badge" id="badge-booth"></span></div>
+            <div class="btn-grid" id="booth-btns"></div>
+          </div>
+
+          <div class="group">
+            <div class="group-title">Printer Stand <span class="badge" id="badge-stand"></span></div>
+            <div class="btn-grid" id="stand-btns"></div>
+          </div>
+
+          <div class="group">
+            <div class="group-title">Lighting System <span class="badge" id="badge-light"></span></div>
+            <div class="btn-grid" id="light-btns"></div>
+          </div>
+
+          <hr>
+          <h2>Configure Other Photo Booth Accessories</h2>
+
+          <div class="group">
+            <div class="group-title">Light Stand <span class="badge" id="badge-lightStand"></span></div>
+            <div class="btn-grid" id="lightStand-btns"></div>
+          </div>
+
+          <div class="group">
+            <div class="group-title">Printer <span class="badge" id="badge-printer"></span></div>
+            <div class="btn-grid" id="printer-btns"></div>
+          </div>
+
+          <div class="group">
+            <div class="group-title">Camera <span class="badge" id="badge-cam"></span></div>
+            <div class="btn-grid" id="cam-btns"></div>
+          </div>
+
+          <div class="group">
+            <div class="group-title">Custom Configuration Modules <span class="badge" id="badge-audio"></span></div>
+            <div class="btn-grid" id="audio-btns"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 右侧汇总区（移动端全宽） -->
+      <div class="rightblock">
+        <div class="summary">
+          <div class="preview-selected" id="preview-selected">Selected accessory images will appear here</div>
+        </div>
+
+        <div class="summary">
+          <h2>🧾 Price Preview</h2>
+
+          <ul class="selected-list" id="selected-list">
+            <li class="empty">No items selected yet</li>
+          </ul>
+
+          <div class="shipping-section">
+            <label style="display:flex;align-items:center;gap:8px;margin-top:4px;cursor:pointer;">
+              <input type="checkbox" id="custom-shipping-toggle"> Custom shipping price
+            </label>
+            <div id="custom-shipping-box" style="display:none;margin-top:10px;">
+              <input type="number" id="custom-unit-price" placeholder="Unit price (RMB/kg)" min="0" step="0.1">
+              <input type="number" id="custom-surcharge" placeholder="Surcharge (RMB)" min="0" step="1">
+            </div>
+
+            <hr style="margin:12px 0;border:0;border-top:1px solid #e2e8f0;" />
+            <label>🌍 Destination Country / Region</label>
+            <select id="country-select" style="width:100%;">
+              <option value="">Please select a country</option>
+            </select>
+
+            <select id="method-select" style="width:100%;margin-top:8px;">
+              <option value="">Please select a country first</option>
+            </select>
+
+            <div class="shipping-info" id="shipping-info"></div>
+          </div>
+
+          <div class="calc-row"><span>Merchandise Subtotal</span><span id="subtotal">$0</span></div>
+          <div class="calc-row discount" id="discount-row" style="display:none;"><span>Order Discount</span><span
+              id="discount">-$0</span></div>
+          <div class="calc-row"><span>Shipping Cost</span><span id="shipping-cost">$0</span></div>
+          <div class="calc-row total"><span>Grand Total</span><span id="grand-total">$0</span></div>
+          <div class="price-disclaimer">
+            ⚠️ Shipping costs and discounts shown here are for reference only. Please contact our official store for the
+            final quotation.
+          </div>
+          <button id="copy-quote-btn">📋 Copy Quote</button>
+
+          <div class="note">
+            💡 Shipping is DDP door-to-door (duties, customs clearance and delivery included), based on standard
+            packaging
+            (2 flight cases, gross weight 58.5 kg).<br>
+            ⚡ Production lead time is 3-5 business days; final shipping cost is subject to the official quotation.
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 
-  <div class="mask" id="mask"></div>
-
-  <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
-    <div class="sheet-grabber"></div>
-    <div class="sheet-head">
-      <h2 id="sheet-title">🧾  Quote Summary</h2>
-      <button class="sheet-close" id="sheet-close" aria-label="Close">✕</button>
-    </div>
-
-    <div class="sheet-body">
-      <section class="block">
-        <div class="block-head">Selected Configuration</div>
-        <ul class="sel-list" id="sel-list"></ul>
-      </section>
-
-      <section class="block">
-        <div class="block-head">🌍 Destination Country / Region</div>
-        <select id="country-select" class="sel-input">
-          <option value="">Please select a country / region</option>
-        </select>
-        <select id="method-select" class="sel-input" disabled>
-          <option value="">Please select a country first</option>
-        </select>
-        <div class="ship-info" id="ship-info"></div>
-      </section>
-
-      <section class="block">
-        <div class="row"><span>Merchandise Subtotal</span><span id="sum-subtotal">$0</span></div>
-        <div class="row discount" id="sum-discount-row" style="display:none;"><span>Order Discount</span><span
-            id="sum-discount">-$0</span></div>
-        <div class="row"><span>Estimated Shipping</span><span id="sum-shipping">$0</span></div>
-        <div class="row total"><span>Grand Total</span><span id="sum-total">$0</span></div>
-      </section>
-
-      <p class="note">
-        ⚠️ Shipping costs and discounts are for reference only. Final quotation is subject to official confirmation.<br>
-        💡 Shipping is DDP door-to-door (duties, customs clearance and delivery included), estimated based on standard packaging.<br>
-        ⚡ Production lead time is 3–5 business days.
+  <!-- 页脚 -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-flex">
+        <div>
+          <p class="footer-title">COVIEN</p>
+          <p>
+            AliBabaShop: <a href="https://snaphub.en.alibaba.com/" style="color:#72e07a;">snaphub.en.alibaba.com</a><br>
+            Email: wzy4072@163.com / stephon4072@gmail.com<br>
+            WhatsApp: +86 18565350364
+          </p>
+        </div>
+        <div>
+          <p class="footer-title">More</p>
+          <p class="footer-links">
+            <a href="videos.html">Related Videos</a><br>
+            <a href="PlugStandard.html">Plug Standard</a><br>
+            <a href="gallery.html">Background Wall Pattern</a><br>
+            <a href="download.html">Software Download</a>
+          </p>
+        </div>
+      </div>
+      <p class="copyright">
+        Designed and Developed by <a href="/" style="color:#72e07a;">COVIEN</a>
       </p>
     </div>
+  </footer>
 
-    <div class="sheet-foot">
-      <button class="cta" id="copy-btn">Copy Quote</button>
-    </div>
-  </div>
-
-  <div class="toast" id="toast"></div>
-
+  <!-- 脚本 -->
   <script src="assets/js/simplified.js"></script>
   <script>
+    // ===== 移动端导航菜单切换 =====
     (function () {
-      'use strict';
-
-      /* =========================================================
-         1. 分组定义
-         ========================================================= */
-      const GROUPS = [
-        {
-          key: 'baseBoothModels', title: 'Booth Model', icon: '📷', single: true,
-          items: PRODUCT_DATA.baseBoothModels
-        },
-        {
-          key: 'printerStands', title: 'Printer Stand', icon: '🖨️', single: true,
-          items: PRODUCT_DATA.accessoriesAndModules.printerStands
-        },
-        {
-          key: 'lighting', title: 'Lighting System', icon: '💡', single: true,
-          items: PRODUCT_DATA.accessoriesAndModules.lighting
-        },
-        {
-          key: 'lightStand', title: 'Light Stand', icon: '🔦', single: true,
-          items: PRODUCT_DATA.accessoriesAndModules.lightStand
-        },
-        {
-          key: 'printers', title: 'Printer', icon: '📠', single: false,
-          items: PRODUCT_DATA.accessoriesAndModules.printers
-        },
-        {
-          key: 'camerasAndPower', title: 'Camera & Power', icon: '🎥', single: true,
-          items: PRODUCT_DATA.accessoriesAndModules.camerasAndPower
-        },
-        {
-          key: 'audio', title: 'Custom Modules', icon: '⚙️', single: false,
-          items: PRODUCT_DATA.accessoriesAndModules.audio
-        }
-      ];
-
-      const SINGLE_TYPES = new Set(GROUPS.filter(g => g.single).map(g => g.key));
-
-      /* =========================================================
-         2. 扁平化索引
-         ========================================================= */
-      const itemMap = new Map();
-      let orderSeq = 0;
-      GROUPS.forEach(g => {
-        g.items.forEach(it => {
-          itemMap.set(it.id, {
-            id: it.id,
-            name: it.nameCn || it.name || it.id,
-            price: Number(it.priceUsd) || 0,
-            weight: Number(it.weight) || 0,
-            showImg: !!it.showImg,
-            group: g.key,
-            order: orderSeq++
+      var toggle = document.getElementById('navToggle');
+      var menu = document.getElementById('navMenu');
+      if (toggle && menu) {
+        toggle.addEventListener('click', function () {
+          menu.classList.toggle('open');
+        });
+        // 点击菜单项后关闭
+        menu.querySelectorAll('a').forEach(function (a) {
+          a.addEventListener('click', function () {
+            menu.classList.remove('open');
           });
         });
-      });
-
-      /* =========================================================
-         3. 状态
-         ========================================================= */
-      const state = {
-        ids: new Set(),
-        byType: {},          // Single组：type -> id
-        country: '',
-        method: ''
-      };
-      let sheetOpen = false;
-
-      /* =========================================================
-         4. 工具
-         ========================================================= */
-      function esc(s) {
-        return String(s).replace(/[&<>"']/g, m => ({
-          '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-        }[m]));
       }
-
-      function getItems() {
-        return [...state.ids]
-          .map(id => itemMap.get(id))
-          .filter(Boolean)
-          .sort((a, b) => a.order - b.order);
-      }
-
-      function getScheme() {
-        if (state.method === '' || state.method === null) return null;
-        const c = SHIPPING_DATA.data.find(x => x.countryCn === state.country);
-        if (!c) return null;
-        return c.schemes[Number(state.method)] || null;
-      }
-
-      /** 统一计算 */
-      function calc() {
-        const items = getItems();
-        const subtotal = items.reduce((s, i) => s + i.price, 0);
-        const weight = items.reduce((s, i) => s + i.weight, 0);
-        const discount = subtotal > 0 ? 10 : 0;
-
-        const scheme = getScheme();
-        let shippingRmb = 0;
-        if (scheme && items.length > 0) {
-          shippingRmb = weight * scheme.unitPricePerKg + scheme.fixedFeePerShipment;
-        }
-        const rate = (typeof RMB_TO_USD === 'number') ? RMB_TO_USD : 0.14;
-        const shippingUsd = shippingRmb * rate;
-        const total = subtotal - discount + shippingUsd;
-
-        return { items, subtotal, weight, discount, scheme, shippingRmb, shippingUsd, total };
-      }
-
-      /* =========================================================
-         5. 构建 DOM
-         ========================================================= */
-      function buildSections() {
-        const root = document.getElementById('sections');
-        const frag = document.createDocumentFragment();
-
-        GROUPS.forEach(g => {
-          const sec = document.createElement('section');
-          sec.className = 'section';
-          sec.dataset.group = g.key;
-
-          const head = document.createElement('button');
-          head.type = 'button';
-          head.className = 'section-head';
-          head.innerHTML =
-            '<span class="sec-icon">' + g.icon + '</span>' +
-            '<span class="sec-title">' + esc(g.title) + '</span>' +
-            '<span class="sec-hint">' + (g.single ? 'Single' : 'Multi') + '</span>' +
-            '<span class="sec-badge" data-badge="' + g.key + '">0</span>' +
-            '<span class="chev">›</span>';
-          head.addEventListener('click', () => sec.classList.toggle('collapsed'));
-          sec.appendChild(head);
-
-          const body = document.createElement('div');
-          body.className = 'section-body';
-          g.items.forEach(it => body.appendChild(makeOption(it)));
-          sec.appendChild(body);
-
-          frag.appendChild(sec);
-        });
-
-        root.appendChild(frag);
-      }
-
-      function makeOption(it) {
-        const d = itemMap.get(it.id);
-        const el = document.createElement('div');
-        el.className = 'option';
-        el.dataset.id = it.id;
-        el.setAttribute('role', 'button');
-        el.setAttribute('tabindex', '0');
-
-        const thumb = d.showImg
-          ? '<img class="thumb" src="assets/images/quote/' + encodeURIComponent(it.id) +
-          '.png" alt="" loading="lazy" onerror="this.style.display=\'none\'">'
-          : '';
-
-        el.innerHTML =
-          thumb +
-          '<div class="opt-main">' +
-          '<div class="opt-name">' + esc(d.name) + '</div>' +
-          (d.weight > 0 ? '<div class="opt-sub">' + d.weight + ' kg</div>' : '') +
-          '</div>' +
-          '<div class="opt-price">$' + d.price + '</div>' +
-          '<div class="check"></div>';
-
-        el.addEventListener('click', () => toggle(it.id));
-        el.addEventListener('keydown', e => {
-          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(it.id); }
-        });
-        return el;
-      }
-
-      /* =========================================================
-         6. 选择逻辑
-         ========================================================= */
-      function toggle(id) {
-        const item = itemMap.get(id);
-        if (!item) return;
-        const key = item.group;
-
-        if (SINGLE_TYPES.has(key)) {
-          const cur = state.byType[key];
-          if (cur === id) {
-            state.ids.delete(id);
-            state.byType[key] = null;
-          } else {
-            if (cur) state.ids.delete(cur);
-            state.ids.add(id);
-            state.byType[key] = id;
-          }
-        } else {
-          if (state.ids.has(id)) state.ids.delete(id);
-          else state.ids.add(id);
-        }
-        refresh();
-      }
-
-      function removeItem(id) {
-        const item = itemMap.get(id);
-        if (!item) return;
-        state.ids.delete(id);
-        if (state.byType[item.group] === id) state.byType[item.group] = null;
-        refresh();
-      }
-
-      /* =========================================================
-         7. 刷新
-         ========================================================= */
-      function refresh() {
-        // 选项高亮
-        document.querySelectorAll('.option').forEach(el => {
-          el.classList.toggle('selected', state.ids.has(el.dataset.id));
-        });
-
-        // 分组徽标
-        GROUPS.forEach(g => {
-          const n = g.items.reduce((c, i) => c + (state.ids.has(i.id) ? 1 : 0), 0);
-          const badge = document.querySelector('[data-badge="' + g.key + '"]');
-          if (badge) {
-            badge.textContent = n;
-            badge.classList.toggle('on', n > 0);
-          }
-        });
-
-        // 底部条
-        const c = calc();
-        document.getElementById('bb-count').textContent = c.items.length;
-        document.getElementById('bb-total').textContent = '$' + Math.round(c.total);
-        document.getElementById('bb-btn').disabled = c.items.length === 0;
-
-        // 抽屉
-        if (sheetOpen) renderSheetBody();
-      }
-
-      /* =========================================================
-         8. 抽屉渲染
-         ========================================================= */
-      function renderSheetBody() {
-        const c = calc();
-
-        // 已选清单
-        const listEl = document.getElementById('sel-list');
-        if (c.items.length === 0) {
-          listEl.innerHTML = '<li class="empty">还没有选择任何配件</li>';
-        } else {
-          listEl.innerHTML = c.items.map(it =>
-            '<li>' +
-            '<span class="sel-name">' + esc(it.name) + '</span>' +
-            '<span class="sel-price">$' + it.price + '</span>' +
-            '<button class="sel-del" type="button" data-del="' + esc(it.id) + '" aria-label="移除">✕</button>' +
-            '</li>'
-          ).join('');
-        }
-
-        // 价格
-        document.getElementById('sum-subtotal').textContent = '$' + Math.round(c.subtotal);
-        const dRow = document.getElementById('sum-discount-row');
-        if (c.discount > 0) {
-          dRow.style.display = 'flex';
-          document.getElementById('sum-discount').textContent = '-$' + Math.round(c.discount);
-        } else {
-          dRow.style.display = 'none';
-        }
-        document.getElementById('sum-shipping').textContent = '$' + Math.round(c.shippingUsd);
-        document.getElementById('sum-total').textContent = '$' + Math.round(c.total);
-
-        // 运费信息
-        const infoEl = document.getElementById('ship-info');
-        if (c.scheme && c.items.length > 0) {
-          infoEl.innerHTML =
-            '<div class="si-row"><span>运输方式</span><b>' + esc(c.scheme.mode) + '</b></div>' +
-            '<div class="si-row"><span>参考时效</span><b>' + esc(c.scheme.transitTime) + '</b></div>' +
-            '<div class="si-row"><span>计费重量</span><b>' + c.weight.toFixed(1) + ' kg</b></div>' +
-            '<div class="si-row"><span>运费原价</span><b>¥' + Math.round(c.shippingRmb) +
-            ' ≈ $' + Math.round(c.shippingUsd) + '</b></div>';
-        } else {
-          infoEl.innerHTML = '';
-        }
-      }
-
-      /* =========================================================
-         9. 国家 / 运输方式
-         ========================================================= */
-      function initSelects() {
-        const cSel = document.getElementById('country-select');
-        SHIPPING_DATA.data.forEach(c => {
-          const o = document.createElement('option');
-          o.value = c.countryCn;
-          o.textContent = c.country;
-          cSel.appendChild(o);
-        });
-
-        cSel.addEventListener('change', () => {
-          state.country = cSel.value;
-          state.method = '';
-          buildMethodOptions();
-          refresh();
-        });
-
-        document.getElementById('method-select').addEventListener('change', function () {
-          state.method = this.value;
-          refresh();
-        });
-      }
-
-      function buildMethodOptions() {
-        const mSel = document.getElementById('method-select');
-        mSel.innerHTML = '';
-
-        const country = SHIPPING_DATA.data.find(c => c.countryCn === state.country);
-        if (!country) {
-          mSel.disabled = true;
-          mSel.innerHTML = '<option value="">请先选择国家</option>';
-          return;
-        }
-
-        mSel.disabled = false;
-        mSel.innerHTML = '<option value="">请选择运输方式</option>';
-        country.schemes.forEach((s, i) => {
-          const o = document.createElement('option');
-          o.value = String(i);
-          o.textContent = s.mode + ' · ' + s.transitTime +
-            ' · ¥' + s.unitPricePerKg + '/kg + ¥' + s.fixedFeePerShipment;
-          mSel.appendChild(o);
-        });
-        mSel.value = state.method || '';
-      }
-
-      /* =========================================================
-         10. 抽屉开关
-         ========================================================= */
-      function openSheet() {
-        sheetOpen = true;
-        document.getElementById('mask').classList.add('open');
-        document.getElementById('sheet').classList.add('open');
-        document.body.classList.add('no-scroll');
-        renderSheetBody();
-        document.querySelector('.sheet-body').scrollTop = 0;
-      }
-
-      function closeSheet() {
-        sheetOpen = false;
-        document.getElementById('mask').classList.remove('open');
-        document.getElementById('sheet').classList.remove('open');
-        document.body.classList.remove('no-scroll');
-      }
-
-      /* =========================================================
-         11. 复制报价
-         ========================================================= */
-      function buildQuoteText() {
-        const c = calc();
-        const L = [];
-        L.push('COVIEN 木制拍照机配置报价');
-        L.push('————————————————');
-        if (c.items.length) {
-          c.items.forEach(it => L.push('· ' + it.name + '   $' + it.price));
-        } else {
-          L.push('（未选择配件）');
-        }
-        L.push('————————————————');
-        L.push('商品小计：$' + Math.round(c.subtotal));
-        if (c.discount > 0) L.push('订单优惠：-$' + Math.round(c.discount));
-        if (state.country) {
-          const country = SHIPPING_DATA.data.find(x => x.countryCn === state.country);
-          L.push('目的国家：' + (country ? country.country : state.country));
-        }
-        if (c.scheme) {
-          L.push('运输方式：' + c.scheme.mode + '（' + c.scheme.transitTime + '）');
-          L.push('计费重量：' + c.weight.toFixed(1) + ' kg');
-          L.push('运费估算：$' + Math.round(c.shippingUsd));
-        }
-        L.push('合计：$' + Math.round(c.total));
-        L.push('');
-        L.push('※ 以上为参考报价，最终价格以官方确认为准。');
-        return L.join('\n');
-      }
-
-      async function copyQuote() {
-        const text = buildQuoteText();
-        try {
-          if (navigator.clipboard && window.isSecureContext) {
-            await navigator.clipboard.writeText(text);
-          } else {
-            const ta = document.createElement('textarea');
-            ta.value = text;
-            ta.setAttribute('readonly', '');
-            ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
-            document.body.appendChild(ta);
-            ta.select();
-            ta.setSelectionRange(0, ta.value.length);
-            document.execCommand('copy');
-            ta.remove();
-          }
-          toast('✅ 报价清单已复制');
-        } catch (err) {
-          toast('复制失败，请手动截图');
-        }
-      }
-
-      let toastTimer = null;
-      function toast(msg) {
-        const el = document.getElementById('toast');
-        el.textContent = msg;
-        el.classList.add('show');
-        clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
-      }
-
-      /* =========================================================
-         12. 初始化
-         ========================================================= */
-      function init() {
-        buildSections();
-        initSelects();
-        buildMethodOptions();
-
-        // 事件绑定
-        document.getElementById('bb-btn').addEventListener('click', openSheet);
-        document.getElementById('sheet-close').addEventListener('click', closeSheet);
-        document.getElementById('mask').addEventListener('click', closeSheet);
-        document.getElementById('copy-btn').addEventListener('click', copyQuote);
-
-        // 清单删除（事件委托）
-        document.getElementById('sel-list').addEventListener('click', e => {
-          const btn = e.target.closest('[data-del]');
-          if (btn) removeItem(btn.dataset.del);
-        });
-
-        // ESC 关闭
-        document.addEventListener('keydown', e => {
-          if (e.key === 'Escape' && sheetOpen) closeSheet();
-        });
-
-        // 默认三件套
-        ['1wood_booth_opt1', '2acc_stand_11', '3godox_ms200v'].forEach(id => {
-          const item = itemMap.get(id);
-          if (!item) return;
-          if (SINGLE_TYPES.has(item.group)) {
-            const cur = state.byType[item.group];
-            if (cur) state.ids.delete(cur);
-            state.byType[item.group] = id;
-          }
-          state.ids.add(id);
-        });
-
-        refresh();
-      }
-
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', init);
-      } else {
-        init();
-      }
-
     })();
+
+    // ===== 核心逻辑（与桌面版保持一致的逻辑，稍作适配） =====
+    let selectIdMap = {};
+    let selectedIds = new Set();
+    const itemMap = new Map();
+    const singleSelectTypes = ['baseBoothModels', 'printerStands', 'lighting', 'lightStand', 'camerasAndPower'];
+    const GROUP_LABELS = {
+      baseBoothModels: 'Booth Model',
+      printerStands: 'Printer Stand',
+      lighting: 'Lighting System',
+      lightStand: 'Light Stand',
+      printers: 'Printer',
+      camerasAndPower: 'Camera',
+      audio: 'Custom Configuration Modules',
+    };
+
+    let currentData = PRODUCT_DATA;
+    let currentSource = 'wood';
+    let customShippingEnabled = false;
+    let globalDiscountUsd = 0;
+
+    function buildItemMap() {
+      itemMap.clear();
+      currentData.baseBoothModels.forEach(m => itemMap.set(m.id, {
+        showImg: m.showImg, id: m.id, name: m.nameCn, price: m.priceUsd,
+        weight: Number(m.weight) || 0, type: 'booth',
+        groupLabel: GROUP_LABELS.baseBoothModels,
+        introduction: m.introduction
+      }));
+      Object.entries(currentData.accessoriesAndModules).forEach(([key, arr]) => {
+        arr.forEach(a => itemMap.set(a.id, {
+          showImg: a.showImg, id: a.id, name: a.nameCn, price: a.priceUsd,
+          weight: Number(a.weight) || 0, type: 'accessory',
+          introduction: a.introduction,
+          groupLabel: GROUP_LABELS[key] || key
+        }));
+      });
+    }
+
+    function renderButtons(containerId, items, type) {
+      const box = document.getElementById(containerId);
+      if (!box) return;
+      box.innerHTML = '';
+      items.forEach(item => {
+        const id = item.id || item.packageId;
+        const name = item.nameCn || item.packageNameCn;
+        const price = item.priceUsd || item.packagePriceUsd;
+        const btn = document.createElement('button');
+        btn.className = 'opt-btn' + (type === 'package' ? ' package-btn' : '');
+        btn.dataset.id = id;
+        btn.innerHTML = `${name}<span class="price">$${price}</span>`;
+        btn.addEventListener('click', () => toggleItem(id, type));
+        box.appendChild(btn);
+      });
+      const badge = document.getElementById('badge-' + containerId.replace('-btns', ''));
+      if (badge) badge.textContent = items.length + ' styles';
+    }
+
+    function renderAllButtons() {
+      renderButtons('booth-btns', currentData.baseBoothModels, 'baseBoothModels');
+      renderButtons('printer-btns', currentData.accessoriesAndModules.printers, 'printers');
+      renderButtons('stand-btns', currentData.accessoriesAndModules.printerStands, 'printerStands');
+      renderButtons('light-btns', currentData.accessoriesAndModules.lighting, 'lighting');
+      renderButtons('lightStand-btns', currentData.accessoriesAndModules.lightStand, 'lightStand');
+      renderButtons('audio-btns', currentData.accessoriesAndModules.audio, 'audio');
+      renderButtons('cam-btns', currentData.accessoriesAndModules.camerasAndPower, 'camerasAndPower');
+    }
+
+    function toggleItem(id, type) {
+      if (singleSelectTypes.includes(type)) {
+        const oldId = selectIdMap[type];
+        if (oldId && oldId === id) {
+          selectedIds.delete(oldId);
+          selectIdMap[type] = null;
+        } else {
+          selectIdMap[type] = id;
+          selectedIds.delete(oldId);
+          selectedIds.add(id);
+        }
+      } else {
+        if (selectedIds.has(id)) selectedIds.delete(id);
+        else selectedIds.add(id);
+      }
+      updateUI();
+    }
+
+    function updateUI() {
+      // 按钮高亮
+      document.querySelectorAll('.opt-btn').forEach(btn => {
+        btn.classList.toggle('selected', selectedIds.has(btn.dataset.id));
+      });
+      // 图片预览
+      const previewSelected = document.getElementById('preview-selected');
+      const selectedIdsArray = [...selectedIds].sort((a, b) => a.at(0) - b.at(0));
+
+      previewSelected.innerHTML = selectedIdsArray.length > 0
+        ? selectedIdsArray.map(id => {
+          const item = itemMap.get(id);
+          return item && item.showImg ? `<div class="preview-item"><img src="assets/images/quote/${id}.png" alt="${item.name}"></div>` : '';
+        }).join('')
+        : 'Selected accessory images will appear here';
+
+      // 已选清单
+      const listEl = document.getElementById('selected-list');
+      const items = [...selectedIds].map(id => itemMap.get(id)).filter(Boolean).sort((a, b) => a.id.at(0) - b.id.at(0));
+
+      if (items.length === 0) {
+        listEl.innerHTML = '<li class="empty">No items selected yet</li>';
+      } else {
+        listEl.innerHTML = items.map(it =>
+          `<li><span>${it.name}</span><span class="price-tag">$${it.price}</span></li>`
+        ).join('');
+      }
+
+      // 计算
+      let subtotal = items.reduce((s, it) => s + it.price, 0);
+      let discount = globalDiscountUsd;
+      let shippingCost = getShippingCost();
+      const grandTotal = subtotal - discount + shippingCost;
+
+      document.getElementById('subtotal').textContent = '$' + subtotal.toFixed(0);
+      document.getElementById('shipping-cost').textContent = '$' + (isFinite(shippingCost) ? shippingCost.toFixed(0) : '0');
+      document.getElementById('grand-total').textContent = '$' + grandTotal.toFixed(0);
+
+      if (customShippingEnabled) {
+        const cs = getCustomShipping();
+        const infoEl = document.getElementById('shipping-info');
+        infoEl.style.display = 'block';
+        infoEl.innerHTML =
+          `Custom: ${cs.weight.toFixed(1)} kg × ¥${cs.unitPrice}/kg + ¥${cs.surcharge} surcharge = ¥${cs.rmb.toFixed(0)} (≈ $${cs.usd.toFixed(0)})`;
+      }
+
+      const discountRow = document.getElementById('discount-row');
+      if (discount > 0) {
+        discountRow.style.display = 'flex';
+        document.getElementById('discount').textContent = '-$' + discount.toFixed(0);
+      } else {
+        discountRow.style.display = 'none';
+      }
+    }
+
+    // ===== 运费三级联动 =====
+    const countrySel = document.getElementById('country-select');
+    const methodSel = document.getElementById('method-select');
+
+    function initCountrySelect() {
+      // 清空
+      countrySel.innerHTML = '<option value="">Please select a country</option>';
+      SHIPPING_DATA.data.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c.countryCn;
+        opt.textContent = c.country;
+        countrySel.appendChild(opt);
+      });
+    }
+
+    countrySel.addEventListener('change', () => {
+      methodSel.innerHTML = '<option value="">Please select a shipping method</option>';
+      document.getElementById('shipping-info').textContent = '';
+      const country = SHIPPING_DATA.data.find(c => c.countryCn === countrySel.value);
+      if (!country) { updateUI(); return; }
+      country.schemes.forEach((s, idx) => {
+        const opt = document.createElement('option');
+        opt.value = idx;
+        opt.textContent = ` ¥${s.unitPricePerKg}/kg + ¥${s.fixedFeePerShipment} · [${s.mode}] · ${s.transitTime} `;
+        methodSel.appendChild(opt);
+      });
+      updateUI();
+    });
+
+    methodSel.addEventListener('change', () => {
+      const s = getSelectedScheme();
+      const infoEl = document.getElementById('shipping-info');
+      if (s) {
+        const weight = getTotalWeight();
+        const rmb = weight * s.unitPricePerKg + s.fixedFeePerShipment;
+        infoEl.innerHTML = `✅ (${s.mode}) · Transit ${s.transitTime} · Chargeable weight ${weight.toFixed(1)} kg · Shipping ≈ ¥${rmb.toFixed(0)} (≈ $${(rmb * RMB_TO_USD).toFixed(0)})`;
+      } else {
+        infoEl.textContent = '';
+      }
+      updateUI();
+    });
+
+    function getSelectedScheme() {
+      const country = SHIPPING_DATA.data.find(c => c.countryCn === countrySel.value);
+      if (!country) return null;
+      return country.schemes[Number(methodSel.value)] || null;
+    }
+
+    function getTotalWeight() {
+      return [...selectedIds]
+        .map(id => itemMap.get(id))
+        .filter(Boolean)
+        .reduce((sum, it) => sum + (Number(it.weight) || 0), 0);
+    }
+
+    function getCustomShipping() {
+      const unitPrice = Number(document.getElementById('custom-unit-price').value) || 0;
+      const surcharge = Number(document.getElementById('custom-surcharge').value) || 0;
+      const weight = getTotalWeight();
+      const rmb = weight * unitPrice + surcharge;
+      const usd = rmb * RMB_TO_USD;
+      return { unitPrice, surcharge, weight, rmb, usd };
+    }
+
+    function getShippingCost() {
+      if (customShippingEnabled) {
+        return getCustomShipping().usd;
+      }
+      const s = getSelectedScheme();
+      if (!s) return 0;
+      const rmb = getTotalWeight() * s.unitPricePerKg + s.fixedFeePerShipment;
+      return rmb * RMB_TO_USD;
+    }
+
+    function setDefaultSelectionBySource(src) {
+      if (src === 'wood') {
+        toggleItem('1wood_booth_opt1', 'baseBoothModels');
+        toggleItem('2acc_stand_11', 'printerStands');
+        toggleItem('3godox_ms200v', 'lighting');
+      } else {
+        // 金属默认 id，用户可自行补充
+      }
+    }
+
+    function switchDataSource(src) {
+      currentSource = src;
+      currentData = (src === 'metal') ? PRODUCT_DATA_METAL : PRODUCT_DATA;
+
+      selectedIds.clear();
+      selectIdMap = {};
+
+      document.getElementById('preview-selected').innerHTML = 'Selected accessory images will appear here';
+      document.getElementById('selected-list').innerHTML = '<li class="empty">No items selected yet</li>';
+
+      buildItemMap();
+      renderAllButtons();
+
+      document.querySelectorAll('.src-btn').forEach(b =>
+        b.classList.toggle('selected', b.dataset.src === src));
+
+      setDefaultSelectionBySource(src);
+      updateUI();
+    }
+
+    // 复制报价
+    document.getElementById('copy-quote-btn').addEventListener('click', async () => {
+      const items = [...selectedIds].map(id => itemMap.get(id)).filter(Boolean)
+        .sort((a, b) => a.id.at(0) - b.id.at(0));
+      const subtotal = items.reduce((s, it) => s + it.price, 0);
+      const discount = globalDiscountUsd;
+      const shippingCost = getShippingCost();
+
+      const L = ['COVIEN Photo Booth Quote', '——————————————'];
+      if (items.length) {
+        items.forEach((it, index) => {
+          L.push(`${index + 1}. ${it.groupLabel}：${it.name}`);
+          it.introduction && L.push(`Details：${it.introduction}`);
+        });
+      } else {
+        L.push('(No items selected)');
+      }
+      if (discount > 0) L.push('Order Discount: -$' + Math.round(discount));
+
+      if (customShippingEnabled) {
+        const cs = getCustomShipping();
+        L.push('Custom Shipping: ' + cs.weight.toFixed(1) + ' kg × ¥' + cs.unitPrice + '/kg + ¥' + cs.surcharge + ' surcharge = ¥' + Math.round(cs.rmb) + ' (≈ $' + Math.round(cs.usd) + ')');
+      } else {
+        const country = SHIPPING_DATA.data.find(c => c.countryCn === countrySel.value);
+        if (country) {
+          const s = getSelectedScheme();
+          if (s) {
+            L.push('Shipping Method: ' + s.mode + ' (' + s.transitTime + ')');
+          }
+        }
+      }
+
+      L.push('Grand Total: $' + Math.round(subtotal - discount + shippingCost));
+      L.push('');
+
+      const text = L.join('\n');
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.cssText = 'position:fixed;top:0;left:0;opacity:0;';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          ta.remove();
+        }
+        const btn = document.getElementById('copy-quote-btn');
+        btn.textContent = '✅ Copied!';
+        setTimeout(() => { btn.textContent = '📋 Copy Quote'; }, 1800);
+      } catch (e) {
+        alert('Copy failed, please take a screenshot.');
+      }
+    });
+
+    // 来源切换
+    document.querySelectorAll('.src-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (btn.dataset.src === currentSource) return;
+        switchDataSource(btn.dataset.src);
+      });
+    });
+
+    // 自定义运费输入
+    document.getElementById('custom-surcharge').addEventListener('input', updateUI);
+    document.getElementById('custom-unit-price').addEventListener('input', updateUI);
+
+    document.getElementById('custom-shipping-toggle').addEventListener('change', function () {
+      customShippingEnabled = this.checked;
+      const box = document.getElementById('custom-shipping-box');
+      box.style.display = customShippingEnabled ? 'block' : 'none';
+
+      const countrySelEl = document.getElementById('country-select');
+      const methodSelEl = document.getElementById('method-select');
+      const shipInfoEl = document.getElementById('shipping-info');
+      const hide = customShippingEnabled;
+      countrySelEl.style.display = hide ? 'none' : '';
+      methodSelEl.style.display = hide ? 'none' : '';
+      shipInfoEl.style.display = hide ? 'none' : '';
+
+      updateUI();
+    });
+
+    // ===== 初始化 =====
+    initCountrySelect();
+    buildItemMap();
+    renderAllButtons();
+    setDefaultSelectionBySource('wood');
+    updateUI();
+
+  </script>
+  <!-- Google Analytics 延迟加载 -->
+  <script>
+    window.addEventListener('load', function () {
+      var s = document.createElement('script');
+      s.async = true;
+      s.src = 'https://www.googletagmanager.com/gtag/js?id=G-QZ6H4P4YNQ';
+      document.head.appendChild(s);
+      window.dataLayer = window.dataLayer || [];
+      function gtag() { dataLayer.push(arguments); }
+      gtag('js', new Date());
+      gtag('config', 'G-QZ6H4P4YNQ');
+    });
   </script>
 </body>
 
